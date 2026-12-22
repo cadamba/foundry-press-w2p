@@ -297,7 +297,7 @@ export function AdminDashboardClient({
             Total Print Units
           </p>
           <p className="font-display mt-1 text-2xl font-bold text-[#121417]">
-            {analytics.summary.totalUnitsProduced.toLocaleString()}
+            {analytics.summary.totalUnitsProduced.toLocaleString("en-GB")}
           </p>
           <p className="font-mono-tech text-[11px] text-[#5A606A]">
             Across 6 print divisions

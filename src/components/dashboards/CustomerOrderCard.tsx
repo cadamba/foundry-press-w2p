@@ -12,6 +12,29 @@ import { ProofSvgPreview } from "@/components/designer/ProofSvgPreview";
 import { PipelineStage, ProductDefinition } from "@/lib/domain/types";
 import { EnrichedCustomerOrder } from "@/lib/services/order-service";
 
+const UTC_MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
+function formatUtcDate(isoTimestamp: string): string {
+  const d = new Date(isoTimestamp);
+  if (Number.isNaN(d.getTime())) return "";
+  const day = String(d.getUTCDate()).padStart(2, "0");
+  const month = UTC_MONTHS[d.getUTCMonth()] ?? "";
+  return `${day} ${month} ${d.getUTCFullYear()}`;
+}
+
 const PIPELINE_STEPS: PipelineStage[] = [
   "QUOTE",
   "ORDER",
@@ -247,7 +270,7 @@ export function CustomerOrderCard({
                       </span>
                     </div>
                     <span className="font-mono-tech shrink-0 text-[10px] text-[#5A606A]">
-                      {new Date(log.createdAt).toLocaleDateString()}
+                      {formatUtcDate(log.createdAt)}
                     </span>
                   </div>
                 ))}
