@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Layers,
   LogOut,
@@ -18,21 +18,39 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [user, setUser] = useState<UserProfile | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const hasFetchedRef = useRef(false);
 
-  useEffect(() => {
-    let active = true;
-    fetch("/api/auth/me", { cache: "no-store" })
+  const syncUser = useCallback(() => {
+    fetch("/api/auth/me", { cache: "no-cache" })
       .then((r) => r.json())
       .then((data) => {
-        if (active) setUser(data.user ?? null);
+        setUser(data.user ?? null);
       })
       .catch(() => {
-        if (active) setUser(null);
+        setUser(null);
       });
+  }, []);
+
+  useEffect(() => {
+    // Sync on first mount or when visiting authenticated/auth-boundary routes
+    const isAuthBoundary =
+      pathname.startsWith("/dashboard") ||
+      pathname.startsWith("/admin") ||
+      pathname === "/login" ||
+      pathname === "/register";
+    if (!hasFetchedRef.current || isAuthBoundary) {
+      hasFetchedRef.current = true;
+      syncUser();
+    }
+  }, [pathname, syncUser]);
+
+  useEffect(() => {
+    const onAuthChanged = () => syncUser();
+    window.addEventListener("foundry:auth-changed", onAuthChanged);
     return () => {
-      active = false;
+      window.removeEventListener("foundry:auth-changed", onAuthChanged);
     };
-  }, [pathname]);
+  }, [syncUser]);
 
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -129,7 +147,7 @@ export function SiteHeader() {
               </Link>
               <Link
                 href="/register"
-                className="inline-flex items-center gap-1.5 rounded-md bg-[#D65127] px-3.5 py-1.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#BD421B]"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#B83B14] px-3.5 py-1.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#9D3110]"
               >
                 <Layers className="h-3.5 w-3.5" />
                 Start Order
@@ -195,7 +213,7 @@ export function SiteHeader() {
                     setMenuOpen(false);
                     handleLogout();
                   }}
-                  className="rounded-md px-3 py-2 text-left text-sm font-medium text-[#D65127]"
+                  className="rounded-md px-3 py-2 text-left text-sm font-medium text-[#B83B14]"
                 >
                   Sign out
                 </button>
@@ -212,7 +230,7 @@ export function SiteHeader() {
                 <Link
                   href="/register"
                   onClick={() => setMenuOpen(false)}
-                  className="flex-1 rounded-md bg-[#D65127] py-2 text-center text-sm font-semibold text-white"
+                  className="flex-1 rounded-md bg-[#B83B14] py-2 text-center text-sm font-semibold text-white hover:bg-[#9D3110]"
                 >
                   Create Account
                 </Link>

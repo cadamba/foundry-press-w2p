@@ -15,6 +15,8 @@ describe("InstantPriceCalculator UI Component", () => {
     );
 
     expect(screen.getByText(/Instant Price Calculator/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/1\. Select Product/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Quantity & Volume Tiers/i)).toBeInTheDocument();
 
     // Click the 100 quantity volume floor preset
     const qty100Button = screen.getByRole("button", { name: "100" });

@@ -111,7 +111,7 @@ export function AdminJobCard({
             onClick={() => onGenerateFiles(order.id)}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
               approvedProof
-                ? "bg-[#D65127] text-white hover:bg-[#BD421B]"
+                ? "bg-[#B83B14] text-white hover:bg-[#9D3110]"
                 : "border border-[#DFDAD0] bg-[#F5F2EB] text-[#5A606A]"
             }`}
           >

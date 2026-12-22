@@ -109,6 +109,7 @@ export class SupabaseDataStore implements DataStore {
   private adminClient: SupabaseClient;
   private anonClient: SupabaseClient;
   private catalogBootstrapped = false;
+  private seedPromise: Promise<void> | null = null;
 
   constructor(url: string, anonKey: string, serviceRoleKey: string) {
     this.adminClient = createClient(url, serviceRoleKey, {
@@ -121,91 +122,109 @@ export class SupabaseDataStore implements DataStore {
 
   private async ensureCatalogSeeded(): Promise<void> {
     if (this.catalogBootstrapped) return;
+    if (this.seedPromise) return this.seedPromise;
 
-    const [{ count: divCount }, { count: prodCount }, { count: galCount }] =
-      await Promise.all([
-        this.adminClient.from("divisions").select("*", { count: "exact", head: true }),
-        this.adminClient.from("products").select("*", { count: "exact", head: true }),
-        this.adminClient.from("gallery_items").select("*", { count: "exact", head: true }),
-      ]);
+    this.seedPromise = (async () => {
+      const [{ count: divCount }, { count: prodCount }, { count: galCount }] =
+        await Promise.all([
+          this.adminClient.from("divisions").select("*", { count: "exact", head: true }),
+          this.adminClient.from("products").select("*", { count: "exact", head: true }),
+          this.adminClient.from("gallery_items").select("*", { count: "exact", head: true }),
+        ]);
 
-    if ((divCount ?? 0) === 0) {
-      const { error } = await this.adminClient.from("divisions").upsert(
-        SEED_DIVISIONS.map((d) => ({
-          slug: d.slug,
-          name: d.name,
-          tagline: d.tagline,
-          description: d.description,
-          badge: d.badge,
-          sort_order: d.sortOrder,
-        }))
-      );
-      if (error) throw error;
+      if ((divCount ?? 0) === 0) {
+        const { error } = await this.adminClient.from("divisions").upsert(
+          SEED_DIVISIONS.map((d) => ({
+            slug: d.slug,
+            name: d.name,
+            tagline: d.tagline,
+            description: d.description,
+            badge: d.badge,
+            sort_order: d.sortOrder,
+          }))
+        );
+        if (error) throw error;
+      }
+
+      if ((prodCount ?? 0) === 0) {
+        const { error } = await this.adminClient.from("products").upsert(
+          SEED_PRODUCTS.map((p) => ({
+            id: p.id,
+            division_slug: p.divisionSlug,
+            slug: p.slug,
+            name: p.name,
+            summary: p.summary,
+            min_width_mm: p.minWidthMm,
+            max_width_mm: p.maxWidthMm,
+            min_height_mm: p.minHeightMm,
+            max_height_mm: p.maxHeightMm,
+            default_width_mm: p.defaultWidthMm,
+            default_height_mm: p.defaultHeightMm,
+            bleed_mm: p.bleedMm,
+            safe_margin_mm: p.safeMarginMm,
+            dpi: p.dpi,
+            allow_orientation_flip: p.allowOrientationFlip,
+            supports_csv_merge: p.supportsCsvMerge,
+            base_setup_fee: p.baseSetupFee,
+            base_unit_cost: p.baseUnitCost,
+            area_rate_per_cm2: p.areaRatePerCm2,
+            min_qty: p.minQty,
+            max_qty: p.maxQty,
+            lead_time_days: p.leadTimeDays,
+            xero_account_code: p.xeroAccountCode,
+            materials_json: p.materials,
+            finishes_json: p.finishes,
+            volume_tiers_json: p.volumeTiers,
+            print_zones_json: [],
+            default_template_json: p.defaultTemplate,
+            is_active: p.isActive,
+          }))
+        );
+        if (error) throw error;
+      }
+
+      if ((galCount ?? 0) === 0) {
+        const { error } = await this.adminClient.from("gallery_items").upsert(
+          SEED_GALLERY_ITEMS.map((g) => ({
+            id: g.id,
+            division_slug: g.divisionSlug,
+            title: g.title,
+            client_label: g.clientLabel,
+            specs_text: g.specsText,
+            dimensions_label: g.dimensionsLabel,
+            material_label: g.materialLabel,
+            preview_theme: g.previewTheme,
+          }))
+        );
+        if (error) throw error;
+      }
+
+      this.catalogBootstrapped = true;
+    })();
+
+    try {
+      await this.seedPromise;
+    } finally {
+      this.seedPromise = null;
     }
-
-    if ((prodCount ?? 0) === 0) {
-      const { error } = await this.adminClient.from("products").upsert(
-        SEED_PRODUCTS.map((p) => ({
-          id: p.id,
-          division_slug: p.divisionSlug,
-          slug: p.slug,
-          name: p.name,
-          summary: p.summary,
-          min_width_mm: p.minWidthMm,
-          max_width_mm: p.maxWidthMm,
-          min_height_mm: p.minHeightMm,
-          max_height_mm: p.maxHeightMm,
-          default_width_mm: p.defaultWidthMm,
-          default_height_mm: p.defaultHeightMm,
-          bleed_mm: p.bleedMm,
-          safe_margin_mm: p.safeMarginMm,
-          dpi: p.dpi,
-          allow_orientation_flip: p.allowOrientationFlip,
-          supports_csv_merge: p.supportsCsvMerge,
-          base_setup_fee: p.baseSetupFee,
-          base_unit_cost: p.baseUnitCost,
-          area_rate_per_cm2: p.areaRatePerCm2,
-          min_qty: p.minQty,
-          max_qty: p.maxQty,
-          lead_time_days: p.leadTimeDays,
-          xero_account_code: p.xeroAccountCode,
-          materials_json: p.materials,
-          finishes_json: p.finishes,
-          volume_tiers_json: p.volumeTiers,
-          print_zones_json: [],
-          default_template_json: p.defaultTemplate,
-          is_active: p.isActive,
-        }))
-      );
-      if (error) throw error;
-    }
-
-    if ((galCount ?? 0) === 0) {
-      const { error } = await this.adminClient.from("gallery_items").upsert(
-        SEED_GALLERY_ITEMS.map((g) => ({
-          id: g.id,
-          division_slug: g.divisionSlug,
-          title: g.title,
-          client_label: g.clientLabel,
-          specs_text: g.specsText,
-          dimensions_label: g.dimensionsLabel,
-          material_label: g.materialLabel,
-          preview_theme: g.previewTheme,
-        }))
-      );
-      if (error) throw error;
-    }
-
-    this.catalogBootstrapped = true;
   }
 
   async listDivisions(): Promise<Division[]> {
-    await this.ensureCatalogSeeded();
-    const { data, error } = await this.adminClient
-      .from("divisions")
-      .select("*")
-      .order("sort_order", { ascending: true });
+    const query = () =>
+      this.adminClient
+        .from("divisions")
+        .select("*")
+        .order("sort_order", { ascending: true });
+
+    let { data, error } = await query();
     if (error) throw error;
+
+    if ((!data || data.length === 0) && !this.catalogBootstrapped) {
+      await this.ensureCatalogSeeded();
+      ({ data, error } = await query());
+      if (error) throw error;
+    }
+
     return (data ?? []).map((r) => ({
       slug: r.slug,
       name: r.name,
@@ -217,24 +236,43 @@ export class SupabaseDataStore implements DataStore {
   }
 
   async listProducts(includeInactive = false): Promise<ProductDefinition[]> {
-    await this.ensureCatalogSeeded();
-    let query = this.adminClient.from("products").select("*");
-    if (!includeInactive) {
-      query = query.eq("is_active", true);
-    }
-    const { data, error } = await query;
+    const run = () => {
+      let query = this.adminClient.from("products").select("*");
+      if (!includeInactive) {
+        query = query.eq("is_active", true);
+      }
+      return query;
+    };
+
+    let { data, error } = await run();
     if (error) throw error;
+
+    if ((!data || data.length === 0) && !includeInactive && !this.catalogBootstrapped) {
+      await this.ensureCatalogSeeded();
+      ({ data, error } = await run());
+      if (error) throw error;
+    }
+
     return (data ?? []).map((r) => mapProduct(r));
   }
 
   async getProductBySlugOrId(slugOrId: string): Promise<ProductDefinition | null> {
-    await this.ensureCatalogSeeded();
-    const { data, error } = await this.adminClient
-      .from("products")
-      .select("*")
-      .or(`id.eq.${slugOrId},slug.eq.${slugOrId}`)
-      .maybeSingle();
+    const run = () =>
+      this.adminClient
+        .from("products")
+        .select("*")
+        .or(`id.eq.${slugOrId},slug.eq.${slugOrId}`)
+        .maybeSingle();
+
+    let { data, error } = await run();
     if (error) throw error;
+
+    if (!data && !this.catalogBootstrapped) {
+      await this.ensureCatalogSeeded();
+      ({ data, error } = await run());
+      if (error) throw error;
+    }
+
     return data ? mapProduct(data) : null;
   }
 
@@ -280,11 +318,21 @@ export class SupabaseDataStore implements DataStore {
   }
 
   async listGalleryItems(divisionSlug?: string): Promise<GalleryItem[]> {
-    await this.ensureCatalogSeeded();
-    let q = this.adminClient.from("gallery_items").select("*");
-    if (divisionSlug) q = q.eq("division_slug", divisionSlug);
-    const { data, error } = await q;
+    const run = () => {
+      let q = this.adminClient.from("gallery_items").select("*");
+      if (divisionSlug) q = q.eq("division_slug", divisionSlug);
+      return q;
+    };
+
+    let { data, error } = await run();
     if (error) throw error;
+
+    if ((!data || data.length === 0) && !this.catalogBootstrapped) {
+      await this.ensureCatalogSeeded();
+      ({ data, error } = await run());
+      if (error) throw error;
+    }
+
     return (data ?? []).map((r) => ({
       id: r.id,
       divisionSlug: r.division_slug,

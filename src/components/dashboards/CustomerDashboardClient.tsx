@@ -156,7 +156,7 @@ export function CustomerDashboardClient({
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-start justify-between gap-4 rounded-xl border border-[#DFDAD0] bg-[#121417] p-6 text-[#F5F2EB]">
         <div>
-          <span className="font-mono-tech text-xs uppercase tracking-widest text-[#D65127]">
+          <span className="font-mono-tech text-xs uppercase tracking-widest text-[#F07B52]">
             Customer Workspace · {user.companyName || user.email}
           </span>
           <h1 className="font-display mt-1 text-2xl font-bold sm:text-3xl">
@@ -178,7 +178,7 @@ export function CustomerDashboardClient({
             <p className="font-mono-tech text-[10px] uppercase text-[#A5AAB2]">
               Awaiting Proof
             </p>
-            <p className="font-display text-xl font-bold text-[#D65127]">
+            <p className="font-display text-xl font-bold text-[#F07B52]">
               {pendingProofsCount}
             </p>
           </div>
@@ -250,7 +250,7 @@ export function CustomerDashboardClient({
               </p>
               <Link
                 href="/#divisions"
-                className="mt-4 inline-flex rounded-lg bg-[#D65127] px-4 py-2.5 text-sm font-semibold text-white"
+                className="mt-4 inline-flex rounded-lg bg-[#B83B14] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#9D3110]"
               >
                 Browse Products
               </Link>

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { PrintDesignerWorkspace } from "@/components/designer/PrintDesignerWorkspace";
 import { getCurrentUser } from "@/lib/auth/server-auth";
 import { getStore } from "@/lib/data";
+import { getCachedProductBySlugOrId } from "@/lib/data/catalog-cache";
 import { CsvMergeRow, DesignDocument, ProductConfig } from "@/lib/domain/types";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +19,7 @@ export default async function ConfigureProductPage({
   const store = getStore();
 
   const [product, currentUser] = await Promise.all([
-    store.getProductBySlugOrId(productSlug),
+    getCachedProductBySlugOrId(productSlug),
     getCurrentUser(),
   ]);
 

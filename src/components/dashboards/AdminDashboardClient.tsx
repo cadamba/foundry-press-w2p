@@ -237,7 +237,7 @@ export function AdminDashboardClient({
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-start justify-between gap-4 rounded-xl border border-[#DFDAD0] bg-[#121417] p-6 text-[#F5F2EB]">
         <div>
-          <span className="font-mono-tech inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#D65127]">
+          <span className="font-mono-tech inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#F07B52]">
             <ShieldCheck className="h-3.5 w-3.5" />
             Internal Production Console (Admin Only)
           </span>
@@ -307,7 +307,7 @@ export function AdminDashboardClient({
           <p className="font-mono-tech text-[11px] uppercase text-[#5A606A]">
             Ready for Press
           </p>
-          <p className="font-display mt-1 text-2xl font-bold text-[#D65127]">
+          <p className="font-display mt-1 text-2xl font-bold text-[#B83B14]">
             {jobs.filter((j) => j.readyForProduction).length}
           </p>
           <p className="font-mono-tech text-[11px] text-[#5A606A]">

@@ -49,11 +49,11 @@ export function InstantPriceCalculator({
     <div className="rounded-xl border border-[#DFDAD0] bg-white shadow-sm">
       <div className="border-b border-[#DFDAD0] bg-[#121417] px-5 py-4 text-[#F5F2EB] sm:px-6 rounded-t-xl flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <Calculator className="h-5 w-5 text-[#D65127]" />
+          <Calculator className="h-5 w-5 text-[#F07B52]" />
           <div>
-            <h3 className="font-display text-lg font-bold tracking-tight">
+            <h2 className="font-display text-lg font-bold tracking-tight">
               Instant Price Calculator
-            </h3>
+            </h2>
             <p className="text-xs text-[#A5AAB2]">
               Live per-unit pricing with automatic volume discounts and VAT totals.
             </p>
@@ -68,10 +68,14 @@ export function InstantPriceCalculator({
         {/* Left: Parameters */}
         <div className="space-y-5 lg:col-span-7">
           <div>
-            <label className="font-mono-tech mb-1.5 block text-xs font-medium uppercase tracking-wider text-[#5A606A]">
+            <label
+              htmlFor="calc-product"
+              className="font-mono-tech mb-1.5 block text-xs font-medium uppercase tracking-wider text-[#5A606A]"
+            >
               1. Select Product
             </label>
             <select
+              id="calc-product"
               value={product.id}
               onChange={(e) => selectProduct(e.target.value)}
               className="w-full rounded-lg border border-[#DFDAD0] bg-[#F5F2EB]/60 px-3.5 py-2.5 text-sm font-semibold text-[#121417] focus:border-[#176B4E] focus:outline-none"
@@ -96,10 +100,14 @@ export function InstantPriceCalculator({
 
           <div className="grid gap-4 sm:grid-cols-3">
             <div>
-              <label className="font-mono-tech mb-1 block text-xs uppercase tracking-wider text-[#5A606A]">
+              <label
+                htmlFor="calc-width"
+                className="font-mono-tech mb-1 block text-xs uppercase tracking-wider text-[#5A606A]"
+              >
                 Width ({product.minWidthMm}–{product.maxWidthMm} mm)
               </label>
               <input
+                id="calc-width"
                 type="number"
                 min={product.minWidthMm}
                 max={product.maxWidthMm}
@@ -115,10 +123,14 @@ export function InstantPriceCalculator({
             </div>
 
             <div>
-              <label className="font-mono-tech mb-1 block text-xs uppercase tracking-wider text-[#5A606A]">
+              <label
+                htmlFor="calc-height"
+                className="font-mono-tech mb-1 block text-xs uppercase tracking-wider text-[#5A606A]"
+              >
                 Height ({product.minHeightMm}–{product.maxHeightMm} mm)
               </label>
               <input
+                id="calc-height"
                 type="number"
                 min={product.minHeightMm}
                 max={product.maxHeightMm}
@@ -134,10 +146,17 @@ export function InstantPriceCalculator({
             </div>
 
             <div>
-              <label className="font-mono-tech mb-1 block text-xs uppercase tracking-wider text-[#5A606A]">
+              <span
+                id="calc-orientation-label"
+                className="font-mono-tech mb-1 block text-xs uppercase tracking-wider text-[#5A606A]"
+              >
                 Orientation
-              </label>
-              <div className="flex rounded-lg border border-[#DFDAD0] p-0.5 bg-[#F5F2EB]/60">
+              </span>
+              <div
+                role="group"
+                aria-labelledby="calc-orientation-label"
+                className="flex rounded-lg border border-[#DFDAD0] p-0.5 bg-[#F5F2EB]/60"
+              >
                 {(["landscape", "portrait"] as const).map((o) => (
                   <button
                     key={o}
@@ -161,10 +180,14 @@ export function InstantPriceCalculator({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="font-mono-tech mb-1.5 block text-xs uppercase tracking-wider text-[#5A606A]">
+              <label
+                htmlFor="calc-material"
+                className="font-mono-tech mb-1.5 block text-xs uppercase tracking-wider text-[#5A606A]"
+              >
                 Material Stock
               </label>
               <select
+                id="calc-material"
                 value={normalized.materialId}
                 onChange={(e) =>
                   setConfig((prev) => ({ ...prev, materialId: e.target.value }))
@@ -180,10 +203,14 @@ export function InstantPriceCalculator({
             </div>
 
             <div>
-              <label className="font-mono-tech mb-1.5 block text-xs uppercase tracking-wider text-[#5A606A]">
+              <label
+                htmlFor="calc-finish"
+                className="font-mono-tech mb-1.5 block text-xs uppercase tracking-wider text-[#5A606A]"
+              >
                 Finish / Hardware
               </label>
               <select
+                id="calc-finish"
                 value={normalized.finishId}
                 onChange={(e) =>
                   setConfig((prev) => ({ ...prev, finishId: e.target.value }))
@@ -201,7 +228,10 @@ export function InstantPriceCalculator({
 
           <div>
             <div className="mb-1.5 flex items-center justify-between">
-              <label className="font-mono-tech text-xs uppercase tracking-wider text-[#5A606A]">
+              <label
+                htmlFor="calc-quantity"
+                className="font-mono-tech text-xs uppercase tracking-wider text-[#5A606A]"
+              >
                 Quantity & Volume Tiers
               </label>
               <span className="font-mono-tech text-xs font-semibold text-[#176B4E]">
@@ -210,6 +240,7 @@ export function InstantPriceCalculator({
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <input
+                id="calc-quantity"
                 type="number"
                 min={product.minQty}
                 max={product.maxQty}
@@ -310,7 +341,7 @@ export function InstantPriceCalculator({
           <div className="mt-6 space-y-2">
             <Link
               href={designerHref}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#D65127] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#BD421B]"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#B83B14] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9D3110]"
             >
               <Sparkles className="h-4 w-4" />
               Open in Print Designer

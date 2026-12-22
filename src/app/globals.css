@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -9,12 +8,7 @@
   --ink-muted: #5a606a;
   --rule-hairline: #dfdad0;
   --accent-forest: #176b4e;
-  --accent-signal: #d65127;
-  --font-display: "Space Grotesk";
-  --font-sans: "Plus Jakarta Sans";
-  --font-mono: "IBM Plex Mono";
-  --font-bebas: "Bebas Neue";
-  --font-playfair: "Playfair Display";
+  --accent-signal: #b83b14;
 }
 
 body {
@@ -30,6 +24,11 @@ body {
 
 .font-mono-tech {
   font-family: var(--font-mono), Consolas, ui-monospace, SFMono-Regular, monospace;
+}
+
+html[data-navigating="true"] a,
+html[data-navigating="true"] button {
+  cursor: progress;
 }
 
 .industrial-grid {

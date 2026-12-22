@@ -19,7 +19,7 @@ export default function NotFound() {
       <div className="mt-7 flex flex-wrap justify-center gap-3">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-lg bg-[#D65127] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#BD421B]"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#B83B14] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#9D3110]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Storefront

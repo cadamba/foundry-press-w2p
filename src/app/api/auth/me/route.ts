@@ -13,7 +13,14 @@ const updateProfileSchema = z.object({
 
 export async function GET() {
   const user = await getCurrentUser();
-  return NextResponse.json({ user });
+  return NextResponse.json(
+    { user },
+    {
+      headers: {
+        "Cache-Control": "private, max-age=0, must-revalidate",
+      },
+    }
+  );
 }
 
 export async function PATCH(request: Request) {

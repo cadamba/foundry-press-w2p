@@ -10,16 +10,19 @@ import {
 } from "lucide-react";
 import { InstantPriceCalculator } from "@/components/storefront/InstantPriceCalculator";
 import { WorkGallery } from "@/components/storefront/WorkGallery";
-import { getStore } from "@/lib/data";
+import {
+  getCachedActiveProducts,
+  getCachedDivisions,
+  getCachedGalleryItems,
+} from "@/lib/data/catalog-cache";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function HomePage() {
-  const store = getStore();
   const [divisions, products, galleryItems] = await Promise.all([
-    store.listDivisions(),
-    store.listProducts(false),
-    store.listGalleryItems(),
+    getCachedDivisions(),
+    getCachedActiveProducts(),
+    getCachedGalleryItems(),
   ]);
 
   return (
@@ -28,7 +31,7 @@ export default async function HomePage() {
       <section className="border-b border-[#DFDAD0] bg-[#121417] text-[#F5F2EB]">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:py-20">
           <div className="lg:col-span-7">
-            <span className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs uppercase tracking-widest text-[#D65127]">
+            <span className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs uppercase tracking-widest text-[#F07B52]">
               Custom Print · Instant Pricing · Fast Dispatch
             </span>
             <h1 className="font-display mt-5 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
@@ -42,7 +45,7 @@ export default async function HomePage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#calculator"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#D65127] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#BD421B]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#B83B14] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#9D3110]"
               >
                 Calculate Instant Price
                 <ArrowRight className="h-4 w-4" />
@@ -133,7 +136,7 @@ export default async function HomePage() {
                       {div.badge}
                     </span>
                   </div>
-                  <h3 className="font-display mt-4 text-xl font-bold text-[#121417] group-hover:text-[#D65127] transition-colors">
+                  <h3 className="font-display mt-4 text-xl font-bold text-[#121417] group-hover:text-[#B83B14] transition-colors">
                     {div.name}
                   </h3>
                   <p className="mt-1 text-sm font-medium text-[#121417]/80">
@@ -223,7 +226,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono-tech text-xs uppercase tracking-widest text-[#D65127]">
+              <p className="font-mono-tech text-xs uppercase tracking-widest text-[#B83B14]">
                 Production Archive Showcase
               </p>
               <h2 className="font-display mt-1 text-3xl font-bold tracking-tight">

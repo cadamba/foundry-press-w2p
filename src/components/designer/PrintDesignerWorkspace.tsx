@@ -47,6 +47,7 @@ import { DesignerCsvPanel } from "./DesignerCsvPanel";
 import { DesignerDesignPanel } from "./DesignerDesignPanel";
 import { DesignerSpecsPanel } from "./DesignerSpecsPanel";
 import { ProofSvgPreview } from "./ProofSvgPreview";
+import { signalNavigationStart } from "../layout/NavigationProgress";
 
 interface PrintDesignerWorkspaceProps {
   product: ProductDefinition;
@@ -396,6 +397,7 @@ export function PrintDesignerWorkspace({
   async function handleSaveDesign() {
     if (!currentUser) {
       persistDraftSnapshot();
+      signalNavigationStart();
       router.push(`/login?redirect=/configure/${product.slug}`);
       return;
     }
@@ -428,6 +430,7 @@ export function PrintDesignerWorkspace({
   async function handleSubmitOrder(kind: "CHECKOUT" | "QUOTE") {
     if (!currentUser) {
       persistDraftSnapshot();
+      signalNavigationStart();
       router.push(`/login?redirect=/configure/${product.slug}`);
       return;
     }
@@ -458,9 +461,11 @@ export function PrintDesignerWorkspace({
           window.location.href = data.checkoutUrl;
           return;
         }
+        signalNavigationStart();
         router.push(data.checkoutUrl);
         return;
       }
+      signalNavigationStart();
       router.push(`/dashboard?quote=created&order=${data.order.orderNumber}`);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Submission failed.");
@@ -821,7 +826,7 @@ export function PrintDesignerWorkspace({
                 type="button"
                 disabled={submitting}
                 onClick={() => handleSubmitOrder("CHECKOUT")}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#D65127] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#BD421B] disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#B83B14] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9D3110] disabled:opacity-60"
               >
                 <Layers className="h-4 w-4" />
                 {currentUser

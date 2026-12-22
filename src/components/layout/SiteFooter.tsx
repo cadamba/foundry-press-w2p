@@ -13,7 +13,7 @@ export function SiteFooter() {
             events, and makers — designed online with instant pricing and fast
             turnaround.
           </p>
-          <p className="font-mono-tech mt-4 text-[11px] uppercase tracking-wider text-[#D65127]">
+          <p className="font-mono-tech mt-4 text-[11px] uppercase tracking-wider text-[#F07B52]">
             No Subscriptions · Pay Per Order
           </p>
         </div>

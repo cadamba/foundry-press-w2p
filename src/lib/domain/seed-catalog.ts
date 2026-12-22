@@ -1140,7 +1140,7 @@ export const SEED_GALLERY_ITEMS: GalleryItem[] = [
     materialLabel: "Matte Polymeric Vinyl",
     previewTheme: {
       bg: "#16191D",
-      accent: "#D65127",
+      accent: "#B83B14",
       ink: "#F5F2EB",
       sampleCode: "LBL-01",
       sampleTitle: "ALDER NITRO",
@@ -1188,7 +1188,7 @@ export const SEED_GALLERY_ITEMS: GalleryItem[] = [
     materialLabel: "Tyvek 75gsm",
     previewTheme: {
       bg: "#121417",
-      accent: "#D65127",
+      accent: "#B83B14",
       ink: "#FFFFFF",
       sampleCode: "2904",
       sampleTitle: "NIGHT 10K",
@@ -1219,7 +1219,7 @@ export const SEED_GALLERY_ITEMS: GalleryItem[] = [
     dimensionsLabel: "195 × 170 mm",
     materialLabel: "1.0mm HDPE",
     previewTheme: {
-      bg: "#D65127",
+      bg: "#B83B14",
       accent: "#121417",
       ink: "#FFFFFF",
       sampleCode: "09",
@@ -1268,7 +1268,7 @@ export const SEED_GALLERY_ITEMS: GalleryItem[] = [
     materialLabel: "Anodized Aluminum",
     previewTheme: {
       bg: "#1E2024",
-      accent: "#D65127",
+      accent: "#B83B14",
       ink: "#F5F2EB",
       sampleCode: "HYD-9",
       sampleTitle: "VALVE 04",

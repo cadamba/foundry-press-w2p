@@ -1,7 +1,9 @@
+import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth/server-auth";
 import { getStore } from "@/lib/data";
+import { CATALOG_CACHE_TAG } from "@/lib/data/catalog-cache";
 
 const updateProductSchema = z.object({
   id: z.string().min(1),
@@ -46,6 +48,11 @@ export async function PATCH(request: Request) {
     ...existing,
     ...parsed.data,
   });
+
+  revalidateTag(CATALOG_CACHE_TAG);
+  revalidatePath("/");
+  revalidatePath(`/divisions/${updated.divisionSlug}`);
+  revalidatePath(`/configure/${updated.slug}`);
 
   return NextResponse.json({ product: updated });
 }

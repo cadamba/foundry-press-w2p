@@ -118,7 +118,7 @@ function LoginFormInner() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-[#D65127] py-2.5 text-sm font-semibold text-white transition hover:bg-[#BD421B] disabled:opacity-60"
+            className="w-full rounded-lg bg-[#B83B14] py-2.5 text-sm font-semibold text-white transition hover:bg-[#9D3110] disabled:opacity-60"
           >
             {loading ? "Signing in..." : "Sign In"}
           </button>

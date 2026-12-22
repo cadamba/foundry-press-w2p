@@ -57,8 +57,9 @@ export default function RegisterPage() {
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
-            <label className="mb-1 block text-xs font-semibold">Full Name</label>
+            <label htmlFor="reg-fullname" className="mb-1 block text-xs font-semibold">Full Name</label>
             <input
+              id="reg-fullname"
               type="text"
               required
               value={fullName}
@@ -69,10 +70,11 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold">
+            <label htmlFor="reg-company" className="mb-1 block text-xs font-semibold">
               Company / Club (Optional)
             </label>
             <input
+              id="reg-company"
               type="text"
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
@@ -82,10 +84,11 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold">
+            <label htmlFor="reg-email" className="mb-1 block text-xs font-semibold">
               Email Address
             </label>
             <input
+              id="reg-email"
               type="email"
               required
               value={email}
@@ -96,10 +99,11 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold">
+            <label htmlFor="reg-password" className="mb-1 block text-xs font-semibold">
               Password (8+ chars, upper, lower &amp; number)
             </label>
             <input
+              id="reg-password"
               type="password"
               required
               minLength={8}
@@ -113,7 +117,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-[#D65127] py-2.5 text-sm font-semibold text-white transition hover:bg-[#BD421B] disabled:opacity-60"
+            className="w-full rounded-lg bg-[#B83B14] py-2.5 text-sm font-semibold text-white transition hover:bg-[#9D3110] disabled:opacity-60"
           >
             {loading ? "Creating Account..." : "Create Account"}
           </button>

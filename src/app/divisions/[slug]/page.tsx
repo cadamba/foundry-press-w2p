@@ -2,9 +2,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, FileSpreadsheet, Layers } from "lucide-react";
 import { WorkGallery } from "@/components/storefront/WorkGallery";
-import { getStore } from "@/lib/data";
+import {
+  getCachedActiveProducts,
+  getCachedDivisions,
+  getCachedGalleryItems,
+} from "@/lib/data/catalog-cache";
+import { SEED_DIVISIONS } from "@/lib/domain/seed-catalog";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
+
+export function generateStaticParams() {
+  return SEED_DIVISIONS.map((d) => ({ slug: d.slug }));
+}
 
 export default async function DivisionPage({
   params,
@@ -12,11 +21,10 @@ export default async function DivisionPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const store = getStore();
   const [divisions, products, galleryItems] = await Promise.all([
-    store.listDivisions(),
-    store.listProducts(false),
-    store.listGalleryItems(slug),
+    getCachedDivisions(),
+    getCachedActiveProducts(),
+    getCachedGalleryItems(slug),
   ]);
 
   const division = divisions.find((d) => d.slug === slug);
@@ -101,7 +109,7 @@ export default async function DivisionPage({
               </div>
               <Link
                 href={`/configure/${p.slug}`}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#D65127] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#BD421B]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#B83B14] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#9D3110]"
               >
                 Configure & Design
                 <ArrowRight className="h-4 w-4" />

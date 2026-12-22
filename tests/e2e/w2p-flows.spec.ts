@@ -40,6 +40,19 @@ test.describe("Foundry Press End-to-End SaaS & Security Flows", () => {
     await expect(
       page.getByText(/Southern Enduro Series Plates/i)
     ).toBeVisible();
+
+    // Verify SVG favicon loads with HTTP 200 and navigation to division succeeds cleanly
+    const iconRes = await page.request.get("/icon.svg");
+    expect(iconRes.status()).toBe(200);
+    await page.locator('a[href="/divisions/labels-stickers"]').first().click();
+    await page.waitForURL("**/divisions/labels-stickers");
+    await expect(
+      page.getByRole("heading", {
+        name: "Labels & Stickers",
+        level: 1,
+        exact: true,
+      })
+    ).toBeVisible();
   });
 
   test("Print Designer: CSV variable-data merge preview and Proof Mode toggle", async ({

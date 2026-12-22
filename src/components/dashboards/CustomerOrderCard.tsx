@@ -148,7 +148,7 @@ export function CustomerOrderCard({
                       ? "bg-amber-100 text-amber-800"
                       : viewedProof.status === "SUPERSEDED"
                         ? "bg-stone-200 text-stone-600"
-                        : "bg-[#D65127]/15 text-[#D65127]"
+                        : "bg-[#B83B14]/15 text-[#B83B14]"
                 }`}
               >
                 {viewedProof.status}
@@ -209,7 +209,7 @@ export function CustomerOrderCard({
                           note
                         )
                       }
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#D65127] bg-white px-4 py-2 text-xs font-semibold text-[#D65127] hover:bg-[#D65127]/10 disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#B83B14] bg-white px-4 py-2 text-xs font-semibold text-[#B83B14] hover:bg-[#B83B14]/10 disabled:opacity-60"
                     >
                       <MessageSquareWarning className="h-3.5 w-3.5" />
                       Request Changes
