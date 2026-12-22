@@ -1,0 +1,43 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js & build caches
+/.next/
+/out/
+/build/
+/.swc/
+/.vercel
+*.tsbuildinfo
+next-env.d.ts
+.eslintcache
+
+# local dev storage & runtime/test artifacts
+/.local-data/
+/.local-data-jest/
+/.local-data-e2e/
+/.local-data-probe/
+/playwright-report/
+/test-results/
+/blob-report/
+/playwright/.cache/
+/coverage/
+
+# env & secret files (never commit secrets; keep .env.example)
+.env*
+!.env.example
+*.pem
+*.key
+
+# assignment brief PDF (keep local, do not push to GitHub)
+Digital_Heroes_PRD_level 2.pdf
+
+# logs, IDE & OS files
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

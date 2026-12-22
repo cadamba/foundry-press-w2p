@@ -1,0 +1,39 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --bg-bone: #f5f2eb;
+  --bg-card: #ffffff;
+  --bg-charcoal: #121417;
+  --ink-primary: #121417;
+  --ink-muted: #5a606a;
+  --rule-hairline: #dfdad0;
+  --accent-forest: #176b4e;
+  --accent-signal: #d65127;
+  --font-display: "Space Grotesk";
+  --font-sans: "Plus Jakarta Sans";
+  --font-mono: "IBM Plex Mono";
+  --font-bebas: "Bebas Neue";
+  --font-playfair: "Playfair Display";
+}
+
+body {
+  background-color: var(--bg-bone);
+  color: var(--ink-primary);
+  font-family: var(--font-sans), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), Consolas, ui-monospace, SFMono-Regular, monospace;
+}
+
+.industrial-grid {
+  background-image: linear-gradient(to right, rgba(18, 20, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 20, 23, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
