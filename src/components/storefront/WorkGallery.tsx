@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { Button, Card } from "@/components/ui";
 import { Division, GalleryItem } from "@/lib/domain/types";
 
 interface WorkGalleryProps {
@@ -45,30 +46,26 @@ export function WorkGallery({ divisions, items }: WorkGalleryProps) {
   return (
     <div>
       <div className="mb-6 flex flex-wrap gap-2">
-        <button
-          type="button"
+        <Button
+          variant={activeDivision === "all" ? "dark" : "outline"}
+          size="sm"
+          aria-pressed={activeDivision === "all"}
           onClick={() => setActiveDivision("all")}
-          className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition ${
-            activeDivision === "all"
-              ? "bg-[#121417] text-white"
-              : "border border-[#DFDAD0] bg-white text-[#5A606A] hover:text-[#121417]"
-          }`}
+          className={activeDivision !== "all" ? "text-[#5A606A] hover:text-[#121417]" : undefined}
         >
           All Divisions ({items.length})
-        </button>
+        </Button>
         {divisions.map((div) => (
-          <button
+          <Button
             key={div.slug}
-            type="button"
+            variant={activeDivision === div.slug ? "secondary" : "outline"}
+            size="sm"
+            aria-pressed={activeDivision === div.slug}
             onClick={() => setActiveDivision(div.slug)}
-            className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition ${
-              activeDivision === div.slug
-                ? "bg-[#176B4E] text-white"
-                : "border border-[#DFDAD0] bg-white text-[#5A606A] hover:text-[#121417]"
-            }`}
+            className={activeDivision !== div.slug ? "text-[#5A606A] hover:text-[#121417]" : undefined}
           >
             {div.name}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -76,9 +73,10 @@ export function WorkGallery({ divisions, items }: WorkGalleryProps) {
         {filtered.map((item) => {
           const colors = getAccessibleSpecimenTheme(item.previewTheme);
           return (
-            <div
+            <Card
               key={item.id}
-              className="group overflow-hidden rounded-xl border border-[#DFDAD0] bg-white transition hover:border-[#121417]"
+              padding="none"
+              className="group overflow-hidden transition hover:border-[#121417]"
             >
               {/* Simulated physical print job specimen */}
               <div
@@ -134,7 +132,7 @@ export function WorkGallery({ divisions, items }: WorkGalleryProps) {
                 </div>
                 <p className="mt-2 text-xs text-[#5A606A]">{item.specsText}</p>
               </div>
-            </div>
+            </Card>
           );
         })}
       </div>

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { Suspense, useState } from "react";
-import { AlertCircle, Eye, EyeOff, KeyRound } from "lucide-react";
+import { Eye, EyeOff, KeyRound } from "lucide-react";
+import { AlertBanner, Button, Card, FormField, TextInput } from "@/components/ui";
 
 function LoginFormInner() {
   const [email, setEmail] = useState("");
@@ -42,7 +43,7 @@ function LoginFormInner() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-14 sm:px-6">
-      <div className="rounded-xl border border-[#DFDAD0] bg-white p-6 shadow-sm sm:p-8">
+      <Card padding="lg" className="shadow-sm">
         <div className="font-mono-tech flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#176B4E]">
           <KeyRound className="h-4 w-4" />
           Secure Account Access
@@ -56,21 +57,14 @@ function LoginFormInner() {
         </p>
 
         {error && (
-          <div className="mt-4 flex items-center gap-2 rounded-lg border border-red-300 bg-red-50 px-3 py-2.5 text-xs text-red-800">
-            <AlertCircle className="h-4 w-4 shrink-0" />
-            <span>{error}</span>
-          </div>
+          <AlertBanner tone="error" className="mt-4 py-2.5 text-xs">
+            {error}
+          </AlertBanner>
         )}
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-          <div>
-            <label
-              htmlFor="login-email"
-              className="mb-1 block text-xs font-semibold text-[#121417]"
-            >
-              Email Address
-            </label>
-            <input
+          <FormField id="login-email" label="Email Address">
+            <TextInput
               id="login-email"
               type="email"
               autoComplete="email"
@@ -78,19 +72,13 @@ function LoginFormInner() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@company.com"
-              className="w-full rounded-lg border border-[#DFDAD0] px-3 py-2.5 text-sm focus:border-[#176B4E] focus:outline-none"
+              className="py-2.5"
             />
-          </div>
+          </FormField>
 
-          <div>
-            <label
-              htmlFor="login-password"
-              className="mb-1 block text-xs font-semibold text-[#121417]"
-            >
-              Password
-            </label>
+          <FormField id="login-password" label="Password">
             <div className="relative">
-              <input
+              <TextInput
                 id="login-password"
                 type={showPassword ? "text" : "password"}
                 autoComplete="current-password"
@@ -98,7 +86,7 @@ function LoginFormInner() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-lg border border-[#DFDAD0] py-2.5 pl-3 pr-10 text-sm focus:border-[#176B4E] focus:outline-none"
+                className="py-2.5 pl-3 pr-10"
               />
               <button
                 type="button"
@@ -113,15 +101,11 @@ function LoginFormInner() {
                 )}
               </button>
             </div>
-          </div>
+          </FormField>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-lg bg-[#B83B14] py-2.5 text-sm font-semibold text-white transition hover:bg-[#9D3110] disabled:opacity-60"
-          >
+          <Button type="submit" fullWidth disabled={loading}>
             {loading ? "Signing in..." : "Sign In"}
-          </button>
+          </Button>
         </form>
 
         <p className="mt-6 border-t border-[#DFDAD0] pt-4 text-center text-xs text-[#5A606A]">
@@ -133,7 +117,7 @@ function LoginFormInner() {
             Create an account
           </Link>
         </p>
-      </div>
+      </Card>
     </div>
   );
 }

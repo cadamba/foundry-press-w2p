@@ -1,6 +1,7 @@
 "use client";
 
 import { Download, Upload } from "lucide-react";
+import { Button, buttonClassName } from "@/components/ui";
 import { CsvMergeRow, ProductDefinition } from "@/lib/domain/types";
 
 const SAMPLE_CSV_DATA = `event,bib_number,athlete_name,category
@@ -50,8 +51,14 @@ export function DesignerCsvPanel({
       </p>
 
       <div className="flex flex-wrap gap-2">
-        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#121417] px-3 py-2 text-xs font-semibold text-white hover:bg-[#23272D]">
-          <Upload className="h-3.5 w-3.5" />
+        <label
+          className={buttonClassName({
+            variant: "dark",
+            size: "sm",
+            className: "cursor-pointer py-2",
+          })}
+        >
+          <Upload className="h-3.5 w-3.5" aria-hidden="true" />
           Upload CSV File
           <input
             type="file"
@@ -65,30 +72,33 @@ export function DesignerCsvPanel({
             }}
           />
         </label>
-        <button
-          type="button"
+        <Button
+          variant="outline"
+          size="sm"
           onClick={() => onUploadCsv(SAMPLE_CSV_DATA)}
           disabled={uploading}
-          className="rounded-md border border-[#176B4E] px-3 py-2 text-xs font-semibold text-[#176B4E] hover:bg-[#176B4E]/10"
+          className="border-[#176B4E] py-2 text-[#176B4E] hover:bg-[#176B4E]/10"
         >
           Load 5-Row Sample CSV
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          variant="outline"
+          size="sm"
           onClick={downloadStarterCsv}
-          className="inline-flex items-center gap-1 rounded-md border border-[#DFDAD0] bg-white px-3 py-2 text-xs font-semibold text-[#121417] hover:border-[#121417]"
+          className="py-2"
         >
-          <Download className="h-3.5 w-3.5" />
+          <Download className="h-3.5 w-3.5" aria-hidden="true" />
           Starter CSV
-        </button>
+        </Button>
         {csvRows && (
-          <button
-            type="button"
+          <Button
+            variant="danger-ghost"
+            size="sm"
             onClick={onClearCsv}
-            className="rounded-md border border-[#DFDAD0] px-3 py-2 text-xs font-medium text-red-700"
+            className="border border-[#DFDAD0] py-2 text-red-700"
           >
             Clear CSV
-          </button>
+          </Button>
         )}
       </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { Mail, Users } from "lucide-react";
+import { Badge, Card } from "@/components/ui";
 import { AdminAnalyticsSummary } from "@/lib/services/admin-service";
 
 interface AdminAnalyticsPanelProps {
@@ -19,7 +20,7 @@ export function AdminAnalyticsPanel({
 
   return (
     <div className="mt-6 grid gap-6 lg:grid-cols-12">
-      <div className="rounded-xl border border-[#DFDAD0] bg-white p-5 lg:col-span-6">
+      <Card padding="md" className="lg:col-span-6">
         <h3 className="font-display text-lg font-bold">
           Product-Family Throughput
         </h3>
@@ -45,11 +46,11 @@ export function AdminAnalyticsPanel({
             );
           })}
         </div>
-      </div>
+      </Card>
 
-      <div className="rounded-xl border border-[#DFDAD0] bg-white p-5 lg:col-span-6">
+      <Card padding="md" className="lg:col-span-6">
         <div className="flex items-center gap-2">
-          <Users className="h-4 w-4 text-[#176B4E]" />
+          <Users className="h-4 w-4 text-[#176B4E]" aria-hidden="true" />
           <h3 className="font-display text-lg font-bold">
             Registered Accounts ({analytics.users.length})
           </h3>
@@ -84,11 +85,11 @@ export function AdminAnalyticsPanel({
             </div>
           ))}
         </div>
-      </div>
+      </Card>
 
-      <div className="rounded-xl border border-[#DFDAD0] bg-white p-5 lg:col-span-12">
+      <Card padding="md" className="lg:col-span-12">
         <div className="flex items-center gap-2">
-          <Mail className="h-4 w-4 text-[#D65127]" />
+          <Mail className="h-4 w-4 text-[#B83B14]" aria-hidden="true" />
           <h3 className="font-display text-lg font-bold">
             Automated Email Notification Log
           </h3>
@@ -100,9 +101,9 @@ export function AdminAnalyticsPanel({
               className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#DFDAD0] px-3.5 py-2.5 text-xs"
             >
               <div>
-                <span className="font-mono-tech mr-2 rounded bg-[#F5F2EB] px-1.5 py-0.5 text-[10px] font-bold">
+                <Badge tone="bone" className="mr-2 px-1.5 py-0.5 text-[10px] font-bold text-[#121417]">
                   {n.eventType}
-                </span>
+                </Badge>
                 <strong>{n.subject}</strong> → {n.recipientEmail}
               </div>
               <span className="font-mono-tech text-[11px] text-[#176B4E]">
@@ -111,7 +112,7 @@ export function AdminAnalyticsPanel({
             </div>
           ))}
         </div>
-      </div>
+      </Card>
     </div>
   );
 }

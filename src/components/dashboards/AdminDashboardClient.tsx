@@ -2,16 +2,27 @@
 
 import { useState } from "react";
 import {
-  AlertCircle,
   Archive,
   BarChart3,
-  CheckCircle2,
   Download,
   PackageCheck,
   Search,
   Settings,
   ShieldCheck,
 } from "lucide-react";
+import {
+  AlertBanner,
+  Button,
+  Card,
+  EmptyState,
+  FormField,
+  SelectInput,
+  StatCard,
+  TabGroup,
+  TextInput,
+  WorkspaceBanner,
+  buttonClassName,
+} from "@/components/ui";
 import {
   Division,
   PipelineStage,
@@ -235,145 +246,105 @@ export function AdminDashboardClient({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 rounded-xl border border-[#DFDAD0] bg-[#121417] p-6 text-[#F5F2EB]">
-        <div>
-          <span className="font-mono-tech inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#F07B52]">
-            <ShieldCheck className="h-3.5 w-3.5" />
+      <WorkspaceBanner
+        eyebrow={
+          <>
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             Internal Production Console (Admin Only)
-          </span>
-          <h1 className="font-display mt-1 text-2xl font-bold sm:text-3xl">
-            Quote-to-Production Pipeline
-          </h1>
-          <p className="mt-1 text-xs text-[#A5AAB2]">
-            Single source of truth for proof gates, server-side 300–600 DPI
-            output, CSV batch generation, and Xero exports.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <a
-            href="/api/admin/xero-export"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#176B4E] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#12563E]"
-          >
-            <Download className="h-3.5 w-3.5" />
-            Export Xero CSV
-          </a>
-          <a
-            href="/api/admin/xero-export?format=json"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/5 px-3.5 py-2 text-xs font-semibold text-[#F5F2EB] hover:bg-white/10"
-          >
-            Xero JSON Schema
-          </a>
-        </div>
-      </div>
+          </>
+        }
+        title="Quote-to-Production Pipeline"
+        subtitle="Single source of truth for proof gates, server-side 300–600 DPI output, CSV batch generation, and Xero exports."
+        actions={
+          <>
+            <a
+              href="/api/admin/xero-export"
+              className={buttonClassName({ variant: "secondary", size: "sm", className: "px-3.5 py-2" })}
+            >
+              <Download className="h-3.5 w-3.5" />
+              Export Xero CSV
+            </a>
+            <a
+              href="/api/admin/xero-export?format=json"
+              target="_blank"
+              rel="noreferrer"
+              className={buttonClassName({ variant: "dark-outline", size: "sm", className: "px-3.5 py-2" })}
+            >
+              Xero JSON Schema
+            </a>
+          </>
+        }
+      />
 
       <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-[#DFDAD0] bg-white p-4">
-          <p className="font-mono-tech text-[11px] uppercase text-[#5A606A]">
-            Total Revenue (Inc. VAT)
-          </p>
-          <p className="font-display mt-1 text-2xl font-bold text-[#121417]">
-            £{analytics.summary.totalRevenueIncVat.toFixed(2)}
-          </p>
-          <p className="font-mono-tech text-[11px] text-[#5A606A]">
-            Ex-VAT £{analytics.summary.totalRevenueExVat.toFixed(2)}
-          </p>
-        </div>
-        <div className="rounded-xl border border-[#DFDAD0] bg-white p-4">
-          <p className="font-mono-tech text-[11px] uppercase text-[#5A606A]">
-            Total Jobs
-          </p>
-          <p className="font-display mt-1 text-2xl font-bold text-[#121417]">
-            {analytics.summary.totalOrders}
-          </p>
-          <p className="font-mono-tech text-[11px] text-[#176B4E]">
-            {analytics.summary.paidOrders} paid orders
-          </p>
-        </div>
-        <div className="rounded-xl border border-[#DFDAD0] bg-white p-4">
-          <p className="font-mono-tech text-[11px] uppercase text-[#5A606A]">
-            Total Print Units
-          </p>
-          <p className="font-display mt-1 text-2xl font-bold text-[#121417]">
-            {analytics.summary.totalUnitsProduced.toLocaleString("en-GB")}
-          </p>
-          <p className="font-mono-tech text-[11px] text-[#5A606A]">
-            Across 6 print divisions
-          </p>
-        </div>
-        <div className="rounded-xl border border-[#DFDAD0] bg-white p-4">
-          <p className="font-mono-tech text-[11px] uppercase text-[#5A606A]">
-            Ready for Press
-          </p>
-          <p className="font-display mt-1 text-2xl font-bold text-[#B83B14]">
-            {jobs.filter((j) => j.readyForProduction).length}
-          </p>
-          <p className="font-mono-tech text-[11px] text-[#5A606A]">
-            Proof approved & unlocked
-          </p>
-        </div>
+        <StatCard
+          label="Total Revenue (Inc. VAT)"
+          value={`£${analytics.summary.totalRevenueIncVat.toFixed(2)}`}
+          subtext={`Ex-VAT £${analytics.summary.totalRevenueExVat.toFixed(2)}`}
+        />
+        <StatCard
+          label="Total Jobs"
+          value={analytics.summary.totalOrders}
+          subtext={`${analytics.summary.paidOrders} paid orders`}
+          tone="forest"
+        />
+        <StatCard
+          label="Total Print Units"
+          value={analytics.summary.totalUnitsProduced.toLocaleString("en-GB")}
+          subtext="Across 6 print divisions"
+        />
+        <StatCard
+          label="Ready for Press"
+          value={jobs.filter((j) => j.readyForProduction).length}
+          subtext="Proof approved & unlocked"
+          tone="signal"
+        />
       </div>
 
       {toast && (
-        <div className="mt-5 flex items-center gap-2 rounded-lg border border-[#176B4E]/40 bg-[#176B4E]/10 px-4 py-3 text-sm text-[#176B4E]">
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
-          <span>{toast}</span>
-        </div>
+        <AlertBanner tone="success" className="mt-5">
+          {toast}
+        </AlertBanner>
       )}
       {error && (
-        <div className="mt-5 flex items-center gap-2 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
-          <AlertCircle className="h-4 w-4 shrink-0" />
-          <span>{error}</span>
-        </div>
+        <AlertBanner tone="error" className="mt-5">
+          {error}
+        </AlertBanner>
       )}
 
-      <div className="mt-6 flex flex-wrap gap-2 border-b border-[#DFDAD0] pb-3">
-        {[
+      <TabGroup
+        className="mt-6"
+        activeId={activeTab}
+        onChange={setActiveTab}
+        tabs={[
           { id: "pipeline", label: "Job Pipeline", icon: PackageCheck },
           { id: "archive", label: "Completed Archive", icon: Archive },
           { id: "products", label: "Products & Pricing", icon: Settings },
           { id: "analytics", label: "Analytics, Users & Logs", icon: BarChart3 },
-        ].map((item) => {
-          const Icon = item.icon;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setActiveTab(item.id as typeof activeTab)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold transition ${
-                activeTab === item.id
-                  ? "bg-[#121417] text-white"
-                  : "border border-[#DFDAD0] bg-white text-[#5A606A] hover:text-[#121417]"
-              }`}
-            >
-              <Icon className="h-3.5 w-3.5" />
-              {item.label}
-            </button>
-          );
-        })}
-      </div>
+        ]}
+      />
 
       {(activeTab === "pipeline" || activeTab === "archive") && (
         <div className="mt-6 space-y-5">
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#DFDAD0] bg-white p-4">
+          <Card padding="sm" className="flex flex-wrap items-center gap-3">
             <div className="relative min-w-52 flex-1">
-              <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#5A606A]" />
-              <input
+              <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#5A606A]" aria-hidden="true" />
+              <TextInput
                 type="text"
+                aria-label="Search jobs by order ID, customer email, or product"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search order ID, customer email, product..."
-                className="w-full rounded-lg border border-[#DFDAD0] py-2 pl-9 pr-3 text-xs focus:border-[#176B4E] focus:outline-none"
+                className="pl-9 text-xs"
               />
             </div>
 
             {activeTab === "pipeline" && (
-              <select
+              <SelectInput
+                aria-label="Filter by pipeline stage"
                 value={stageFilter}
                 onChange={(e) => setStageFilter(e.target.value)}
-                className="rounded-lg border border-[#DFDAD0] bg-[#F5F2EB] px-3 py-2 text-xs font-semibold"
+                className="w-auto bg-[#F5F2EB] text-xs font-semibold"
               >
                 <option value="ALL">All Stages</option>
                 {STAGES.map((st) => (
@@ -381,13 +352,14 @@ export function AdminDashboardClient({
                     {st} ({analytics.stageCounts[st] ?? 0})
                   </option>
                 ))}
-              </select>
+              </SelectInput>
             )}
 
-            <select
+            <SelectInput
+              aria-label="Filter by product division"
               value={divisionFilter}
               onChange={(e) => setDivisionFilter(e.target.value)}
-              className="rounded-lg border border-[#DFDAD0] bg-[#F5F2EB] px-3 py-2 text-xs font-semibold"
+              className="w-auto bg-[#F5F2EB] text-xs font-semibold"
             >
               <option value="ALL">All 6 Divisions</option>
               {divisions.map((d) => (
@@ -395,13 +367,11 @@ export function AdminDashboardClient({
                   {d.name}
                 </option>
               ))}
-            </select>
-          </div>
+            </SelectInput>
+          </Card>
 
           {filteredJobs.length === 0 ? (
-            <div className="rounded-xl border border-[#DFDAD0] bg-white p-10 text-center text-sm text-[#5A606A]">
-              No matching jobs found for the active filters.
-            </div>
+            <EmptyState title="No matching jobs found for the active filters." />
           ) : (
             <div className="space-y-4">
               {filteredJobs.map((job) => (
@@ -429,10 +399,7 @@ export function AdminDashboardClient({
       {activeTab === "products" && (
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {products.map((prod) => (
-            <div
-              key={prod.id}
-              className="rounded-xl border border-[#DFDAD0] bg-white p-5"
-            >
+            <Card key={prod.id} padding="md">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <span className="font-mono-tech text-[10px] uppercase text-[#176B4E]">
@@ -440,27 +407,26 @@ export function AdminDashboardClient({
                   </span>
                   <h3 className="font-display text-lg font-bold">{prod.name}</h3>
                 </div>
-                <button
-                  type="button"
+                <Button
+                  size="xs"
+                  variant="ghost"
                   onClick={() =>
                     handleUpdateProduct(prod, { isActive: !prod.isActive })
                   }
-                  className={`rounded px-2.5 py-1 text-xs font-semibold ${
+                  className={
                     prod.isActive
-                      ? "bg-[#176B4E]/15 text-[#176B4E]"
-                      : "bg-red-100 text-red-700"
-                  }`}
+                      ? "bg-[#176B4E]/15 text-[#176B4E] hover:bg-[#176B4E]/25"
+                      : "bg-red-100 text-red-700 hover:bg-red-200"
+                  }
                 >
                   {prod.isActive ? "Active" : "Paused"}
-                </button>
+                </Button>
               </div>
 
               <div className="mt-4 grid grid-cols-3 gap-3">
-                <div>
-                  <label className="font-mono-tech block text-[10px] text-[#5A606A]">
-                    BASE UNIT (£)
-                  </label>
-                  <input
+                <FormField id={`prod-unit-${prod.id}`} label="BASE UNIT (£)" monoLabel>
+                  <TextInput
+                    id={`prod-unit-${prod.id}`}
                     type="number"
                     step="0.05"
                     defaultValue={prod.baseUnitCost}
@@ -469,14 +435,12 @@ export function AdminDashboardClient({
                         baseUnitCost: Number(e.target.value) || prod.baseUnitCost,
                       })
                     }
-                    className="font-mono-tech mt-1 w-full rounded border border-[#DFDAD0] px-2 py-1 text-xs font-semibold"
+                    className="font-mono-tech px-2 py-1 text-xs font-semibold"
                   />
-                </div>
-                <div>
-                  <label className="font-mono-tech block text-[10px] text-[#5A606A]">
-                    SETUP FEE (£)
-                  </label>
-                  <input
+                </FormField>
+                <FormField id={`prod-setup-${prod.id}`} label="SETUP FEE (£)" monoLabel>
+                  <TextInput
+                    id={`prod-setup-${prod.id}`}
                     type="number"
                     step="1"
                     defaultValue={prod.baseSetupFee}
@@ -485,14 +449,12 @@ export function AdminDashboardClient({
                         baseSetupFee: Number(e.target.value) || 0,
                       })
                     }
-                    className="font-mono-tech mt-1 w-full rounded border border-[#DFDAD0] px-2 py-1 text-xs font-semibold"
+                    className="font-mono-tech px-2 py-1 text-xs font-semibold"
                   />
-                </div>
-                <div>
-                  <label className="font-mono-tech block text-[10px] text-[#5A606A]">
-                    DPI
-                  </label>
-                  <input
+                </FormField>
+                <FormField id={`prod-dpi-${prod.id}`} label="DPI" monoLabel>
+                  <TextInput
+                    id={`prod-dpi-${prod.id}`}
                     type="number"
                     step="50"
                     defaultValue={prod.dpi}
@@ -501,11 +463,11 @@ export function AdminDashboardClient({
                         dpi: Number(e.target.value) || prod.dpi,
                       })
                     }
-                    className="font-mono-tech mt-1 w-full rounded border border-[#DFDAD0] px-2 py-1 text-xs font-semibold"
+                    className="font-mono-tech px-2 py-1 text-xs font-semibold"
                   />
-                </div>
+                </FormField>
               </div>
-            </div>
+            </Card>
           ))}
         </div>
       )}

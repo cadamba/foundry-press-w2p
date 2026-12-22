@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button, Card, FormField, TextArea, TextInput } from "@/components/ui";
 import { UserProfile } from "@/lib/domain/types";
 
 interface CustomerProfileFormProps {
@@ -29,7 +30,7 @@ export function CustomerProfileForm({
   });
 
   return (
-    <div className="mt-6 max-w-xl rounded-xl border border-[#DFDAD0] bg-white p-6">
+    <Card padding="lg" className="mt-6 max-w-xl sm:p-6">
       <h2 className="font-display text-lg font-bold">
         Account & Billing Details
       </h2>
@@ -44,80 +45,66 @@ export function CustomerProfileForm({
         }}
         className="mt-5 space-y-4"
       >
-        <div>
-          <label className="mb-1 block text-xs font-semibold">Full Name</label>
-          <input
+        <FormField id="profile-fullname" label="Full Name">
+          <TextInput
+            id="profile-fullname"
             type="text"
             required
             value={form.fullName}
             onChange={(e) =>
               setForm((p) => ({ ...p, fullName: e.target.value }))
             }
-            className="w-full rounded-lg border border-[#DFDAD0] px-3 py-2 text-sm"
           />
-        </div>
+        </FormField>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label className="mb-1 block text-xs font-semibold">
-              Company / Club
-            </label>
-            <input
+          <FormField id="profile-company" label="Company / Club">
+            <TextInput
+              id="profile-company"
               type="text"
               value={form.companyName}
               onChange={(e) =>
                 setForm((p) => ({ ...p, companyName: e.target.value }))
               }
-              className="w-full rounded-lg border border-[#DFDAD0] px-3 py-2 text-sm"
             />
-          </div>
-          <div>
-            <label className="mb-1 block text-xs font-semibold">
-              VAT Registration #
-            </label>
-            <input
+          </FormField>
+          <FormField id="profile-vat" label="VAT Registration #">
+            <TextInput
+              id="profile-vat"
               type="text"
               value={form.vatNumber}
               onChange={(e) =>
                 setForm((p) => ({ ...p, vatNumber: e.target.value }))
               }
-              className="font-mono-tech w-full rounded-lg border border-[#DFDAD0] px-3 py-2 text-sm"
+              className="font-mono-tech"
             />
-          </div>
+          </FormField>
         </div>
 
-        <div>
-          <label className="mb-1 block text-xs font-semibold">Phone</label>
-          <input
+        <FormField id="profile-phone" label="Phone">
+          <TextInput
+            id="profile-phone"
             type="text"
             value={form.phone}
             onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
-            className="w-full rounded-lg border border-[#DFDAD0] px-3 py-2 text-sm"
           />
-        </div>
+        </FormField>
 
-        <div>
-          <label className="mb-1 block text-xs font-semibold">
-            Dispatch / Shipping Address
-          </label>
-          <textarea
+        <FormField id="profile-address" label="Dispatch / Shipping Address">
+          <TextArea
+            id="profile-address"
             rows={2}
             value={form.shippingAddress}
             onChange={(e) =>
               setForm((p) => ({ ...p, shippingAddress: e.target.value }))
             }
-            className="w-full rounded-lg border border-[#DFDAD0] px-3 py-2 text-sm"
           />
-        </div>
+        </FormField>
 
-        <button
-          type="submit"
-          disabled={busy}
-          className="rounded-lg bg-[#176B4E] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#12563E] disabled:opacity-60"
-        >
+        <Button type="submit" variant="secondary" disabled={busy}>
           {busy ? "Saving..." : "Save Profile"}
-        </button>
+        </Button>
       </form>
-    </div>
+    </Card>
   );
 }

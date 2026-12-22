@@ -71,7 +71,7 @@ test.describe("Foundry Press End-to-End SaaS & Security Flows", () => {
     await page.getByRole("button", { name: /Proof Mode \(Clean\)/i }).click();
 
     // Switch to Size & Qty tab and adjust quantity
-    await page.getByRole("button", { name: "Size & Qty" }).click();
+    await page.getByRole("tab", { name: "Size & Qty" }).click();
     await page.getByRole("button", { name: "250", exact: true }).click();
     await expect(page.getByText(/250 units · 32% vol discount/i)).toBeVisible();
   });

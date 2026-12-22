@@ -1,6 +1,7 @@
 "use client";
 
 import { AlertTriangle, RotateCcw } from "lucide-react";
+import { Button } from "@/components/ui";
 
 export default function GlobalError({
   error,
@@ -20,14 +21,10 @@ export default function GlobalError({
       <p className="mt-2 text-sm text-[#5A606A]">
         {error.message || "An unexpected error occurred while rendering this page."}
       </p>
-      <button
-        type="button"
-        onClick={reset}
-        className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#121417] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#23272D]"
-      >
+      <Button type="button" onClick={reset} variant="dark" size="md" className="mt-6 px-5">
         <RotateCcw className="h-4 w-4" />
         Try Again
-      </button>
+      </Button>
     </div>
   );
 }

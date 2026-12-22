@@ -9,10 +9,8 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import {
-  AlertCircle,
   ArrowRight,
   Bookmark,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Eye,
@@ -26,6 +24,15 @@ import {
   Type,
   Upload,
 } from "lucide-react";
+import {
+  AlertBanner,
+  Badge,
+  Button,
+  Card,
+  TabGroup,
+  TextInput,
+  buttonClassName,
+} from "@/components/ui";
 import {
   buildDefaultDesignForProduct,
   clampElementToSafeZone,
@@ -489,69 +496,58 @@ export function PrintDesignerWorkspace({
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono-tech rounded-md border border-[#DFDAD0] bg-white px-3 py-1.5 text-xs font-semibold">
+          <Badge tone="neutral" className="px-3 py-1.5 text-xs">
             {design.widthMm} × {design.heightMm} mm · {product.dpi} DPI ·{" "}
             {product.bleedMm}mm Bleed
-          </span>
-          <button
-            type="button"
+          </Badge>
+          <Button
+            variant={proofPreviewMode ? "secondary" : "outline"}
+            size="sm"
             onClick={() => setProofPreviewMode((m) => !m)}
-            className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
-              proofPreviewMode
-                ? "border-[#176B4E] bg-[#176B4E] text-white"
-                : "border-[#DFDAD0] bg-white text-[#121417] hover:border-[#121417]"
-            }`}
+            className="rounded-md"
           >
             <Eye className="h-3.5 w-3.5" />
             {proofPreviewMode ? "Proof Mode (Clean)" : "Edit Mode (Guides On)"}
-          </button>
+          </Button>
         </div>
       </div>
 
       {hasSavedDraft && !draftDismissed && (
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#DFDAD0] bg-white px-4 py-2.5 text-xs">
-          <span className="text-[#121417]">
-            An unsaved design draft from your previous session is available.
-          </span>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={restoreSavedDraft}
-              className="rounded-md bg-[#176B4E] px-3 py-1 font-semibold text-white hover:bg-[#12563E]"
-            >
-              Restore Draft
-            </button>
-            <button
-              type="button"
-              onClick={discardSavedDraft}
-              className="rounded-md border border-[#DFDAD0] px-3 py-1 font-medium text-[#5A606A] hover:text-[#121417]"
-            >
-              Dismiss
-            </button>
+        <AlertBanner tone="info" className="mb-5 py-2.5 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span>
+              An unsaved design draft from your previous session is available.
+            </span>
+            <div className="flex gap-2">
+              <Button variant="secondary" size="xs" onClick={restoreSavedDraft}>
+                Restore Draft
+              </Button>
+              <Button variant="outline" size="xs" onClick={discardSavedDraft}>
+                Dismiss
+              </Button>
+            </div>
           </div>
-        </div>
+        </AlertBanner>
       )}
 
       {errorMsg && (
-        <div className="mb-5 flex items-center gap-2 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
-          <AlertCircle className="h-4 w-4 shrink-0" />
-          <span>{errorMsg}</span>
-        </div>
+        <AlertBanner tone="error" className="mb-5">
+          {errorMsg}
+        </AlertBanner>
       )}
       {statusMsg && (
-        <div className="mb-5 flex items-center gap-2 rounded-lg border border-[#176B4E]/40 bg-[#176B4E]/10 px-4 py-3 text-sm text-[#176B4E]">
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
-          <span>{statusMsg}</span>
-        </div>
+        <AlertBanner tone="success" className="mb-5">
+          {statusMsg}
+        </AlertBanner>
       )}
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* LEFT: Interactive Print Canvas */}
         <div className="space-y-4 lg:col-span-7">
-          <div className="rounded-xl border border-[#DFDAD0] bg-white p-4 sm:p-5">
+          <Card padding="none" className="p-4 sm:p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs text-[#5A606A]">
-                <Lock className="h-3.5 w-3.5 text-[#176B4E]" />
+                <Lock className="h-3.5 w-3.5 text-[#176B4E]" aria-hidden="true" />
                 <span>
                   Elements auto-lock inside Safe Zone ({zoneGeometry.safeZone.widthMm}
                   ×{zoneGeometry.safeZone.heightMm}mm)
@@ -559,7 +555,7 @@ export function PrintDesignerWorkspace({
               </div>
               <div className="font-mono-tech flex items-center gap-3 text-[11px]">
                 <span className="flex items-center gap-1">
-                  <span className="inline-block h-2.5 w-2.5 border border-dashed border-[#D65127]" />
+                  <span className="inline-block h-2.5 w-2.5 border border-dashed border-[#B83B14]" />
                   Bleed
                 </span>
                 <span className="flex items-center gap-1">
@@ -599,16 +595,12 @@ export function PrintDesignerWorkspace({
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#DFDAD0] pt-3">
               <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={addTextElement}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[#DFDAD0] bg-[#F5F2EB] px-3 py-1.5 text-xs font-semibold hover:border-[#121417]"
-                >
+                <Button variant="subtle" size="sm" onClick={addTextElement} className="rounded-md">
                   <Plus className="h-3.5 w-3.5" />
                   Add Text
-                </button>
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#DFDAD0] bg-[#F5F2EB] px-3 py-1.5 text-xs font-semibold hover:border-[#121417]">
-                  <ImagePlus className="h-3.5 w-3.5 text-[#176B4E]" />
+                </Button>
+                <label className={buttonClassName({ variant: "subtle", size: "sm", className: "cursor-pointer rounded-md" })}>
+                  <ImagePlus className="h-3.5 w-3.5 text-[#176B4E]" aria-hidden="true" />
                   Add Logo (PNG/SVG)
                   <input
                     type="file"
@@ -622,8 +614,8 @@ export function PrintDesignerWorkspace({
                     }}
                   />
                 </label>
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#DFDAD0] bg-white px-3 py-1.5 text-xs font-semibold hover:border-[#121417]">
-                  <Upload className="h-3.5 w-3.5 text-[#D65127]" />
+                <label className={buttonClassName({ variant: "outline", size: "sm", className: "cursor-pointer rounded-md" })}>
+                  <Upload className="h-3.5 w-3.5 text-[#B83B14]" aria-hidden="true" />
                   Upload Full Artwork (PDF/SVG/AI/PNG)
                   <input
                     type="file"
@@ -639,8 +631,9 @@ export function PrintDesignerWorkspace({
                 </label>
               </div>
 
-              <button
-                type="button"
+              <Button
+                variant="ghost"
+                size="xs"
                 onClick={() => {
                   const reset = buildDefaultDesignForProduct(
                     product,
@@ -649,11 +642,11 @@ export function PrintDesignerWorkspace({
                   setDesign(reset);
                   setSelectedId(reset.elements[0]?.id ?? null);
                 }}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#5A606A] hover:text-[#121417]"
+                className="font-medium"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset Template
-              </button>
+              </Button>
             </div>
 
             {design.uploadedArtwork && (
@@ -669,18 +662,18 @@ export function PrintDesignerWorkspace({
                       uploadedArtwork: undefined,
                     }))
                   }
-                  className="font-semibold text-red-700 hover:underline"
+                  className="cursor-pointer font-semibold text-red-700 hover:underline"
                 >
                   Remove upload
                 </button>
               </div>
             )}
-          </div>
+          </Card>
 
           {csvRows && csvRows.length > 0 && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#176B4E]/40 bg-[#176B4E]/10 px-4 py-3">
               <div className="flex items-center gap-2 text-xs font-semibold text-[#176B4E]">
-                <FileSpreadsheet className="h-4 w-4" />
+                <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />
                 <span>
                   CSV Variable Merge Active: {csvRows.length} rows (auto-fit
                   preview)
@@ -689,6 +682,7 @@ export function PrintDesignerWorkspace({
               <div className="flex items-center gap-2">
                 <button
                   type="button"
+                  aria-label="Previous CSV row"
                   disabled={csvRowIdx <= 0}
                   onClick={() => setCsvRowIdx((i) => Math.max(0, i - 1))}
                   className="rounded border border-[#176B4E]/40 bg-white p-1 disabled:opacity-40"
@@ -700,6 +694,7 @@ export function PrintDesignerWorkspace({
                 </span>
                 <button
                   type="button"
+                  aria-label="Next CSV row"
                   disabled={csvRowIdx >= csvRows.length - 1}
                   onClick={() =>
                     setCsvRowIdx((i) => Math.min(csvRows.length - 1, i + 1))
@@ -715,31 +710,17 @@ export function PrintDesignerWorkspace({
 
         {/* RIGHT: Tabbed Controls & Checkout */}
         <div className="space-y-4 lg:col-span-5">
-          <div className="rounded-xl border border-[#DFDAD0] bg-white">
-            <div className="grid grid-cols-3 rounded-t-xl border-b border-[#DFDAD0] bg-[#F5F2EB]/60 p-1">
-              {[
+          <Card padding="none">
+            <TabGroup
+              variant="segmented"
+              activeId={activeTab}
+              onChange={setActiveTab}
+              tabs={[
                 { id: "design", label: "Design", icon: Type },
                 { id: "specs", label: "Size & Qty", icon: Sliders },
                 { id: "csv", label: "CSV Merge", icon: FileSpreadsheet },
-              ].map((t) => {
-                const Icon = t.icon;
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => setActiveTab(t.id as typeof activeTab)}
-                    className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition ${
-                      activeTab === t.id
-                        ? "bg-white text-[#121417] shadow-xs"
-                        : "text-[#5A606A] hover:text-[#121417]"
-                    }`}
-                  >
-                    <Icon className="h-3.5 w-3.5" />
-                    {t.label}
-                  </button>
-                );
-              })}
-            </div>
+              ]}
+            />
 
             <div className="p-4 sm:p-5">
               {activeTab === "design" && (
@@ -780,9 +761,9 @@ export function PrintDesignerWorkspace({
                 />
               )}
             </div>
-          </div>
+          </Card>
 
-          <div className="space-y-4 rounded-xl border border-[#DFDAD0] bg-white p-5">
+          <Card padding="md" className="space-y-4">
             <div className="flex items-baseline justify-between border-b border-[#DFDAD0] pb-3">
               <div>
                 <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[#5A606A]">
@@ -805,28 +786,31 @@ export function PrintDesignerWorkspace({
             </div>
 
             <div className="grid gap-2.5">
-              <input
+              <TextInput
                 type="text"
+                aria-label="Design name for saved library"
                 placeholder="Design name for saved library"
                 value={designTitle}
                 onChange={(e) => setDesignTitle(e.target.value)}
-                className="w-full rounded-lg border border-[#DFDAD0] px-3 py-2 text-xs font-medium focus:border-[#176B4E] focus:outline-none"
+                className="text-xs font-medium"
               />
-              <input
+              <TextInput
                 type="text"
+                aria-label="Optional production or proof note"
                 placeholder="Optional production / proof note"
                 value={customerNote}
                 onChange={(e) => setCustomerNote(e.target.value)}
-                className="w-full rounded-lg border border-[#DFDAD0] px-3 py-2 text-xs focus:border-[#176B4E] focus:outline-none"
+                className="text-xs"
               />
             </div>
 
             <div className="space-y-2">
-              <button
-                type="button"
+              <Button
+                variant="primary"
+                size="lg"
+                fullWidth
                 disabled={submitting}
                 onClick={() => handleSubmitOrder("CHECKOUT")}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#B83B14] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9D3110] disabled:opacity-60"
               >
                 <Layers className="h-4 w-4" />
                 {currentUser
@@ -835,29 +819,31 @@ export function PrintDesignerWorkspace({
                     : "Checkout & Submit Proof v1"
                   : "Sign in to Checkout & Proof"}
                 <ArrowRight className="h-4 w-4" />
-              </button>
+              </Button>
 
               <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
+                <Button
+                  variant="subtle"
+                  size="sm"
                   disabled={submitting}
                   onClick={handleSaveDesign}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#DFDAD0] bg-[#F5F2EB] px-3 py-2 text-xs font-semibold text-[#121417] hover:border-[#121417] disabled:opacity-60"
+                  className="py-2"
                 >
                   <Bookmark className="h-3.5 w-3.5 text-[#176B4E]" />
                   Save Design
-                </button>
-                <button
-                  type="button"
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
                   disabled={submitting}
                   onClick={() => handleSubmitOrder("QUOTE")}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#DFDAD0] bg-white px-3 py-2 text-xs font-semibold text-[#121417] hover:border-[#121417] disabled:opacity-60"
+                  className="py-2"
                 >
                   Save as Quote
-                </button>
+                </Button>
               </div>
             </div>
-          </div>
+          </Card>
         </div>
       </div>
     </div>

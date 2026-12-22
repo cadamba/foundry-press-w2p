@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, FileSpreadsheet, Layers } from "lucide-react";
 import { WorkGallery } from "@/components/storefront/WorkGallery";
+import { Badge, ButtonLink, Card } from "@/components/ui";
 import {
   getCachedActiveProducts,
   getCachedDivisions,
@@ -61,18 +62,19 @@ export default async function DivisionPage({
       </h2>
       <div className="mt-4 grid gap-5 md:grid-cols-2">
         {divProducts.map((p) => (
-          <div
+          <Card
             key={p.id}
-            className="flex flex-col justify-between rounded-xl border border-[#DFDAD0] bg-white p-6"
+            padding="md"
+            className="flex flex-col justify-between p-6"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-display text-xl font-bold text-[#121417]">
                   {p.name}
                 </h3>
-                <span className="font-mono-tech rounded bg-[#F5F2EB] px-2 py-1 text-xs font-semibold text-[#121417]">
+                <Badge tone="bone" className="px-2 py-1 text-xs text-[#121417]">
                   {p.dpi} DPI
-                </span>
+                </Badge>
               </div>
               <p className="mt-2 text-sm text-[#5A606A]">{p.summary}</p>
 
@@ -107,15 +109,12 @@ export default async function DivisionPage({
               <div className="text-xs text-[#5A606A]">
                 {p.materials.length} materials · {p.finishes.length} finishes
               </div>
-              <Link
-                href={`/configure/${p.slug}`}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#B83B14] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#9D3110]"
-              >
+              <ButtonLink href={`/configure/${p.slug}`} variant="primary" size="md">
                 Configure & Design
                 <ArrowRight className="h-4 w-4" />
-              </Link>
+              </ButtonLink>
             </div>
-          </div>
+          </Card>
         ))}
       </div>
 

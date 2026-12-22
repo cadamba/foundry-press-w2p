@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { AlertCircle, UserPlus } from "lucide-react";
+import { UserPlus } from "lucide-react";
+import { AlertBanner, Button, Card, FormField, TextInput } from "@/components/ui";
 
 export default function RegisterPage() {
   const [fullName, setFullName] = useState("");
@@ -35,7 +36,7 @@ export default function RegisterPage() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-14 sm:px-6">
-      <div className="rounded-xl border border-[#DFDAD0] bg-white p-6 shadow-sm sm:p-8">
+      <Card padding="lg" className="shadow-sm">
         <div className="font-mono-tech flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#176B4E]">
           <UserPlus className="h-4 w-4" />
           New Customer Account
@@ -49,60 +50,52 @@ export default function RegisterPage() {
         </p>
 
         {error && (
-          <div className="mt-4 flex items-center gap-2 rounded-lg border border-red-300 bg-red-50 px-3 py-2.5 text-xs text-red-800">
-            <AlertCircle className="h-4 w-4 shrink-0" />
-            <span>{error}</span>
-          </div>
+          <AlertBanner tone="error" className="mt-4 py-2.5 text-xs">
+            {error}
+          </AlertBanner>
         )}
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-          <div>
-            <label htmlFor="reg-fullname" className="mb-1 block text-xs font-semibold">Full Name</label>
-            <input
+          <FormField id="reg-fullname" label="Full Name">
+            <TextInput
               id="reg-fullname"
               type="text"
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="Aarav Patel"
-              className="w-full rounded-lg border border-[#DFDAD0] px-3 py-2.5 text-sm focus:border-[#176B4E] focus:outline-none"
+              className="py-2.5"
             />
-          </div>
+          </FormField>
 
-          <div>
-            <label htmlFor="reg-company" className="mb-1 block text-xs font-semibold">
-              Company / Club (Optional)
-            </label>
-            <input
+          <FormField id="reg-company" label="Company / Club (Optional)">
+            <TextInput
               id="reg-company"
               type="text"
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
               placeholder="Ridgeway Trail Collective"
-              className="w-full rounded-lg border border-[#DFDAD0] px-3 py-2.5 text-sm focus:border-[#176B4E] focus:outline-none"
+              className="py-2.5"
             />
-          </div>
+          </FormField>
 
-          <div>
-            <label htmlFor="reg-email" className="mb-1 block text-xs font-semibold">
-              Email Address
-            </label>
-            <input
+          <FormField id="reg-email" label="Email Address">
+            <TextInput
               id="reg-email"
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@company.com"
-              className="w-full rounded-lg border border-[#DFDAD0] px-3 py-2.5 text-sm focus:border-[#176B4E] focus:outline-none"
+              className="py-2.5"
             />
-          </div>
+          </FormField>
 
-          <div>
-            <label htmlFor="reg-password" className="mb-1 block text-xs font-semibold">
-              Password (8+ chars, upper, lower &amp; number)
-            </label>
-            <input
+          <FormField
+            id="reg-password"
+            label="Password (8+ chars, upper, lower & number)"
+          >
+            <TextInput
               id="reg-password"
               type="password"
               required
@@ -110,17 +103,13 @@ export default function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full rounded-lg border border-[#DFDAD0] px-3 py-2.5 text-sm focus:border-[#176B4E] focus:outline-none"
+              className="py-2.5"
             />
-          </div>
+          </FormField>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-lg bg-[#B83B14] py-2.5 text-sm font-semibold text-white transition hover:bg-[#9D3110] disabled:opacity-60"
-          >
+          <Button type="submit" fullWidth disabled={loading}>
             {loading ? "Creating Account..." : "Create Account"}
-          </button>
+          </Button>
         </form>
 
         <p className="mt-5 text-center text-xs text-[#5A606A]">
@@ -132,7 +121,7 @@ export default function RegisterPage() {
             Sign in
           </Link>
         </p>
-      </div>
+      </Card>
     </div>
   );
 }

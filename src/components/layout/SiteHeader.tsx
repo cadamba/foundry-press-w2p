@@ -12,6 +12,7 @@ import {
   User,
   X,
 } from "lucide-react";
+import { Button, ButtonLink } from "@/components/ui";
 import { UserProfile } from "@/lib/domain/types";
 
 export function SiteHeader() {
@@ -113,45 +114,34 @@ export function SiteHeader() {
           {user ? (
             <>
               {user.role === "admin" && (
-                <Link
-                  href="/admin"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[#121417] bg-[#121417] px-3 py-1.5 text-xs font-semibold text-[#F5F2EB] hover:bg-[#23272D]"
-                >
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#D65127]" />
+                <ButtonLink href="/admin" variant="dark" size="sm">
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#F07B52]" />
                   Production Console
-                </Link>
+                </ButtonLink>
               )}
-              <Link
-                href="/dashboard"
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#DFDAD0] bg-white px-3 py-1.5 text-xs font-semibold text-[#121417] hover:border-[#121417]"
-              >
+              <ButtonLink href="/dashboard" variant="outline" size="sm">
                 <User className="h-3.5 w-3.5 text-[#176B4E]" />
                 {user.fullName.split(" ")[0]} · Dashboard
-              </Link>
-              <button
+              </ButtonLink>
+              <Button
                 onClick={handleLogout}
                 title="Sign out"
-                className="inline-flex items-center gap-1 rounded-md border border-transparent px-2.5 py-1.5 text-xs font-medium text-[#5A606A] hover:bg-[#EAE5DB] hover:text-[#121417]"
+                variant="ghost"
+                size="sm"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 Sign out
-              </button>
+              </Button>
             </>
           ) : (
             <>
-              <Link
-                href="/login"
-                className="rounded-md px-3 py-1.5 text-sm font-medium text-[#121417] hover:bg-[#EAE5DB]"
-              >
+              <ButtonLink href="/login" variant="ghost" size="sm" className="text-sm text-[#121417]">
                 Sign in
-              </Link>
-              <Link
-                href="/register"
-                className="inline-flex items-center gap-1.5 rounded-md bg-[#B83B14] px-3.5 py-1.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#9D3110]"
-              >
+              </ButtonLink>
+              <ButtonLink href="/register" variant="primary" size="sm" className="px-3.5 text-sm">
                 <Layers className="h-3.5 w-3.5" />
                 Start Order
-              </Link>
+              </ButtonLink>
             </>
           )}
         </div>

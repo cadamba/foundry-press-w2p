@@ -9,6 +9,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { ProofSvgPreview } from "@/components/designer/ProofSvgPreview";
+import { Badge, Button, Card, TextInput, buttonClassName } from "@/components/ui";
 import { PipelineStage, ProductDefinition } from "@/lib/domain/types";
 import { EnrichedCustomerOrder } from "@/lib/services/order-service";
 
@@ -74,19 +75,15 @@ export function CustomerOrderCard({
   const currentStageIdx = PIPELINE_STEPS.indexOf(order.pipelineStage);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[#DFDAD0] bg-white">
+    <Card padding="none" className="overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DFDAD0] bg-[#F5F2EB]/70 px-5 py-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono-tech text-sm font-bold text-[#121417]">
               {order.orderNumber}
             </span>
-            <span className="font-mono-tech rounded bg-[#176B4E]/15 px-2 py-0.5 text-[11px] font-semibold text-[#176B4E]">
-              {order.pipelineStage}
-            </span>
-            <span className="font-mono-tech rounded border border-[#DFDAD0] bg-white px-2 py-0.5 text-[11px]">
-              PAYMENT: {order.paymentStatus}
-            </span>
+            <Badge tone="forest">{order.pipelineStage}</Badge>
+            <Badge tone="neutral">PAYMENT: {order.paymentStatus}</Badge>
           </div>
           <h3 className="font-display mt-1 text-lg font-bold">
             {order.productName ?? order.productId} ·{" "}
@@ -104,20 +101,21 @@ export function CustomerOrderCard({
         <div className="flex flex-wrap gap-2">
           <a
             href={`/api/orders/${order.id}/invoice`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#DFDAD0] bg-white px-3 py-2 text-xs font-semibold text-[#121417] hover:border-[#121417]"
+            className={buttonClassName({ variant: "outline", size: "sm", className: "py-2" })}
           >
             <Download className="h-3.5 w-3.5" />
             Invoice PDF
           </a>
-          <button
-            type="button"
+          <Button
+            variant="dark"
+            size="sm"
             disabled={busyId === order.id}
             onClick={() => onReorder(order.id)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#121417] px-3 py-2 text-xs font-semibold text-white hover:bg-[#23272D] disabled:opacity-60"
+            className="py-2"
           >
-            <RefreshCw className="h-3.5 w-3.5 text-[#D65127]" />
+            <RefreshCw className="h-3.5 w-3.5 text-[#F07B52]" />
             One-Click Reorder
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -163,19 +161,19 @@ export function CustomerOrderCard({
                   </div>
                 )}
               </div>
-              <span
-                className={`font-mono-tech rounded px-2 py-0.5 text-[11px] font-semibold ${
+              <Badge
+                tone={
                   viewedProof.status === "APPROVED"
-                    ? "bg-[#176B4E]/15 text-[#176B4E]"
+                    ? "forest"
                     : viewedProof.status === "CHANGES_REQUESTED"
-                      ? "bg-amber-100 text-amber-800"
+                      ? "warning"
                       : viewedProof.status === "SUPERSEDED"
-                        ? "bg-stone-200 text-stone-600"
-                        : "bg-[#B83B14]/15 text-[#B83B14]"
-                }`}
+                        ? "neutral"
+                        : "signal"
+                }
               >
                 {viewedProof.status}
-              </span>
+              </Badge>
             </div>
             {product && (
               <div className="rounded-lg border border-[#DFDAD0] bg-[#EFECE4] p-3">
@@ -202,27 +200,30 @@ export function CustomerOrderCard({
 
               {latestProof.status === "PENDING_REVIEW" && (
                 <div className="mt-4 space-y-3 rounded-lg border border-[#DFDAD0] bg-[#F5F2EB]/60 p-4">
-                  <input
+                  <TextInput
                     type="text"
+                    aria-label={`Proof note for ${order.orderNumber}`}
                     placeholder="Optional approval note or required change details..."
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
-                    className="w-full rounded-md border border-[#DFDAD0] bg-white px-3 py-2 text-xs focus:border-[#176B4E] focus:outline-none"
+                    className="text-xs"
                   />
                   <div className="flex flex-wrap gap-2">
-                    <button
-                      type="button"
+                    <Button
+                      variant="secondary"
+                      size="sm"
                       disabled={busyId === latestProof.id}
                       onClick={() =>
                         onProofAction(order.id, latestProof.id, "APPROVE", note)
                       }
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#176B4E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#12563E] disabled:opacity-60"
+                      className="px-4 py-2"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       Approve Proof v{latestProof.version}
-                    </button>
-                    <button
-                      type="button"
+                    </Button>
+                    <Button
+                      variant="outline-signal"
+                      size="sm"
                       disabled={busyId === latestProof.id}
                       onClick={() =>
                         onProofAction(
@@ -232,11 +233,11 @@ export function CustomerOrderCard({
                           note
                         )
                       }
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#B83B14] bg-white px-4 py-2 text-xs font-semibold text-[#B83B14] hover:bg-[#B83B14]/10 disabled:opacity-60"
+                      className="px-4 py-2"
                     >
                       <MessageSquareWarning className="h-3.5 w-3.5" />
                       Request Changes
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}
@@ -279,6 +280,6 @@ export function CustomerOrderCard({
           </div>
         </div>
       )}
-    </div>
+    </Card>
   );
 }

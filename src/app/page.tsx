@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { InstantPriceCalculator } from "@/components/storefront/InstantPriceCalculator";
 import { WorkGallery } from "@/components/storefront/WorkGallery";
+import { Badge, ButtonLink, Card, buttonClassName } from "@/components/ui";
 import {
   getCachedActiveProducts,
   getCachedDivisions,
@@ -45,17 +46,18 @@ export default async function HomePage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#calculator"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#B83B14] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#9D3110]"
+                className={buttonClassName({ variant: "primary", size: "lg" })}
               >
                 Calculate Instant Price
                 <ArrowRight className="h-4 w-4" />
               </a>
-              <Link
+              <ButtonLink
                 href="/configure/tyvek-marathon-bibs"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-[#F5F2EB] transition hover:bg-white/10"
+                variant="dark-outline"
+                size="lg"
               >
                 Open Design Studio
-              </Link>
+              </ButtonLink>
             </div>
           </div>
 
@@ -132,9 +134,9 @@ export default async function HomePage() {
                     <span className="font-mono-tech text-xs font-semibold text-[#5A606A]">
                       0{index + 1}
                     </span>
-                    <span className="font-mono-tech rounded bg-[#F5F2EB] px-2.5 py-1 text-[11px] font-semibold text-[#176B4E]">
+                    <Badge tone="bone" className="px-2.5 py-1">
                       {div.badge}
-                    </span>
+                    </Badge>
                   </div>
                   <h3 className="font-display mt-4 text-xl font-bold text-[#121417] group-hover:text-[#B83B14] transition-colors">
                     {div.name}
@@ -201,10 +203,7 @@ export default async function HomePage() {
           ].map((item) => {
             const Icon = item.icon;
             return (
-              <div
-                key={item.title}
-                className="rounded-xl border border-[#DFDAD0] bg-white p-5"
-              >
+              <Card key={item.title} padding="md">
                 <Icon className="h-5 w-5 text-[#176B4E]" />
                 <h3 className="font-display mt-3 text-base font-bold">
                   {item.title}
@@ -212,7 +211,7 @@ export default async function HomePage() {
                 <p className="mt-1.5 text-xs leading-relaxed text-[#5A606A]">
                   {item.desc}
                 </p>
-              </div>
+              </Card>
             );
           })}
         </div>

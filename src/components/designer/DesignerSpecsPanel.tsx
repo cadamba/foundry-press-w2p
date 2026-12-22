@@ -1,5 +1,6 @@
 "use client";
 
+import { Button, FormField, SelectInput, TextInput } from "@/components/ui";
 import { normalizeConfig } from "@/lib/domain/pricing";
 import {
   PricingBreakdown,
@@ -27,11 +28,13 @@ export function DesignerSpecsPanel({
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3">
-        <div>
-          <label className="font-mono-tech mb-1 block text-[11px] uppercase text-[#5A606A]">
-            Width ({product.minWidthMm}–{product.maxWidthMm} mm)
-          </label>
-          <input
+        <FormField
+          id="specs-width"
+          label={`Width (${product.minWidthMm}–${product.maxWidthMm} mm)`}
+          monoLabel
+        >
+          <TextInput
+            id="specs-width"
             type="number"
             min={product.minWidthMm}
             max={product.maxWidthMm}
@@ -44,14 +47,17 @@ export function DesignerSpecsPanel({
                 })
               )
             }
-            className="font-mono-tech w-full rounded-md border border-[#DFDAD0] px-3 py-2 text-sm font-semibold"
+            className="font-mono-tech font-semibold"
           />
-        </div>
-        <div>
-          <label className="font-mono-tech mb-1 block text-[11px] uppercase text-[#5A606A]">
-            Height ({product.minHeightMm}–{product.maxHeightMm} mm)
-          </label>
-          <input
+        </FormField>
+
+        <FormField
+          id="specs-height"
+          label={`Height (${product.minHeightMm}–${product.maxHeightMm} mm)`}
+          monoLabel
+        >
+          <TextInput
+            id="specs-height"
             type="number"
             min={product.minHeightMm}
             max={product.maxHeightMm}
@@ -64,83 +70,85 @@ export function DesignerSpecsPanel({
                 })
               )
             }
-            className="font-mono-tech w-full rounded-md border border-[#DFDAD0] px-3 py-2 text-sm font-semibold"
+            className="font-mono-tech font-semibold"
           />
-        </div>
+        </FormField>
       </div>
 
       {product.allowOrientationFlip && (
         <div>
-          <label className="font-mono-tech mb-1 block text-[11px] uppercase text-[#5A606A]">
+          <span
+            id="specs-orientation-label"
+            className="font-mono-tech mb-1 block text-[11px] uppercase text-[#5A606A]"
+          >
             Orientation
-          </label>
-          <div className="flex rounded-lg border border-[#DFDAD0] bg-[#F5F2EB] p-0.5">
+          </span>
+          <div
+            role="group"
+            aria-labelledby="specs-orientation-label"
+            className="flex rounded-lg border border-[#DFDAD0] bg-[#F5F2EB] p-0.5"
+          >
             {(["landscape", "portrait"] as const).map((o) => (
-              <button
+              <Button
                 key={o}
-                type="button"
+                variant={normalizedConfig.orientation === o ? "dark" : "ghost"}
+                size="xs"
                 onClick={() =>
                   onApplyConfigDimensions(
                     normalizeConfig(product, { ...config, orientation: o })
                   )
                 }
-                className={`flex-1 rounded-md py-1.5 text-xs font-semibold capitalize ${
-                  normalizedConfig.orientation === o
-                    ? "bg-[#121417] text-white"
-                    : "text-[#5A606A]"
-                }`}
+                className="flex-1 py-1.5 capitalize"
               >
                 {o}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
       )}
 
-      <div>
-        <label className="font-mono-tech mb-1 block text-[11px] uppercase text-[#5A606A]">
-          Material
-        </label>
-        <select
+      <FormField id="specs-material" label="Material" monoLabel>
+        <SelectInput
+          id="specs-material"
           value={normalizedConfig.materialId}
           onChange={(e) =>
             onChangeConfig((prev) => ({ ...prev, materialId: e.target.value }))
           }
-          className="w-full rounded-md border border-[#DFDAD0] px-3 py-2 text-sm font-medium"
+          className="font-medium"
         >
           {product.materials.map((m) => (
             <option key={m.id} value={m.id}>
               {m.name} — {m.description}
             </option>
           ))}
-        </select>
-      </div>
+        </SelectInput>
+      </FormField>
 
-      <div>
-        <label className="font-mono-tech mb-1 block text-[11px] uppercase text-[#5A606A]">
-          Finish / Mounting
-        </label>
-        <select
+      <FormField id="specs-finish" label="Finish / Mounting" monoLabel>
+        <SelectInput
+          id="specs-finish"
           value={normalizedConfig.finishId}
           onChange={(e) =>
             onChangeConfig((prev) => ({ ...prev, finishId: e.target.value }))
           }
-          className="w-full rounded-md border border-[#DFDAD0] px-3 py-2 text-sm font-medium"
+          className="font-medium"
         >
           {product.finishes.map((f) => (
             <option key={f.id} value={f.id}>
               {f.name} (+£{f.unitAddon.toFixed(2)}/ea)
             </option>
           ))}
-        </select>
-      </div>
+        </SelectInput>
+      </FormField>
 
-      <div>
-        <label className="font-mono-tech mb-1 block text-[11px] uppercase text-[#5A606A]">
-          Quantity ({pricing.tierLabel} · -{pricing.discountPercent}%)
-        </label>
+      <FormField
+        id="specs-qty"
+        label={`Quantity (${pricing.tierLabel} · -${pricing.discountPercent}%)`}
+        monoLabel
+      >
         <div className="flex flex-wrap gap-2">
-          <input
+          <TextInput
+            id="specs-qty"
             type="number"
             min={product.minQty}
             max={product.maxQty}
@@ -151,24 +159,21 @@ export function DesignerSpecsPanel({
                 quantity: Number(e.target.value) || product.minQty,
               }))
             }
-            className="font-mono-tech w-24 rounded-md border border-[#DFDAD0] px-2.5 py-1.5 text-sm font-bold"
+            className="font-mono-tech w-24 py-1.5 font-bold"
           />
           {[25, 100, 250, 500].map((q) => (
-            <button
+            <Button
               key={q}
-              type="button"
+              variant={normalizedConfig.quantity === q ? "secondary" : "subtle"}
+              size="xs"
               onClick={() => onChangeConfig((prev) => ({ ...prev, quantity: q }))}
-              className={`font-mono-tech rounded border px-2.5 py-1 text-xs font-semibold ${
-                normalizedConfig.quantity === q
-                  ? "border-[#176B4E] bg-[#176B4E] text-white"
-                  : "border-[#DFDAD0] bg-[#F5F2EB]"
-              }`}
+              className="font-mono-tech"
             >
               {q}
-            </button>
+            </Button>
           ))}
         </div>
-      </div>
+      </FormField>
     </div>
   );
 }

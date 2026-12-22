@@ -9,6 +9,7 @@ import {
   Unlock,
 } from "lucide-react";
 import { ProofSvgPreview } from "@/components/designer/ProofSvgPreview";
+import { Badge, Button, Card, buttonClassName } from "@/components/ui";
 import { PipelineStage, ProductDefinition } from "@/lib/domain/types";
 import { EnrichedAdminJob } from "@/lib/services/admin-service";
 
@@ -45,9 +46,10 @@ export function AdminJobCard({
   const { order, latestProof, approvedProof, productionFiles } = job;
 
   return (
-    <div
+    <Card
+      padding="none"
       data-testid={`admin-job-${order.orderNumber}`}
-      className="overflow-hidden rounded-xl border border-[#DFDAD0] bg-white"
+      className="overflow-hidden"
     >
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5">
         <div className="space-y-1">
@@ -55,24 +57,24 @@ export function AdminJobCard({
             <span className="font-mono-tech text-sm font-bold text-[#121417]">
               {order.orderNumber}
             </span>
-            <span className="font-mono-tech rounded bg-[#121417] px-2 py-0.5 text-[10px] font-semibold text-white">
+            <Badge tone="dark" className="text-[10px]">
               {order.pipelineStage}
-            </span>
+            </Badge>
             {approvedProof ? (
-              <span className="font-mono-tech inline-flex items-center gap-1 rounded bg-[#176B4E]/15 px-2 py-0.5 text-[10px] font-semibold text-[#176B4E]">
+              <Badge tone="forest" className="text-[10px]">
                 <Unlock className="h-3 w-3" />
                 FILES UNLOCKED (v{approvedProof.version})
-              </span>
+              </Badge>
             ) : (
-              <span className="font-mono-tech inline-flex items-center gap-1 rounded bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
+              <Badge tone="warning" className="text-[10px]">
                 <Lock className="h-3 w-3" />
                 LOCKED ({latestProof?.status ?? "NO PROOF"})
-              </span>
+              </Badge>
             )}
             {latestProof?.csvRows?.length ? (
-              <span className="font-mono-tech rounded border border-[#176B4E]/30 px-2 py-0.5 text-[10px] font-semibold text-[#176B4E]">
+              <Badge tone="neutral" className="border-[#176B4E]/30 text-[10px] text-[#176B4E]">
                 CSV: {latestProof.csvRows.length} rows
-              </span>
+              </Badge>
             ) : null}
           </div>
           <p className="font-display text-base font-bold">
@@ -96,7 +98,7 @@ export function AdminJobCard({
             onChange={(e) =>
               onAdvanceStage(order.id, e.target.value as PipelineStage)
             }
-            className="rounded-lg border border-[#DFDAD0] bg-[#F5F2EB] px-2.5 py-2 text-xs font-semibold"
+            className="rounded-lg border border-[#DFDAD0] bg-[#F5F2EB] px-2.5 py-2 text-xs font-semibold focus:border-[#176B4E] focus:outline-none"
           >
             {STAGES.map((st) => (
               <option key={st} value={st}>
@@ -105,15 +107,12 @@ export function AdminJobCard({
             ))}
           </select>
 
-          <button
-            type="button"
+          <Button
+            variant={approvedProof ? "primary" : "subtle"}
+            size="sm"
             disabled={busy}
             onClick={() => onGenerateFiles(order.id)}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
-              approvedProof
-                ? "bg-[#B83B14] text-white hover:bg-[#9D3110]"
-                : "border border-[#DFDAD0] bg-[#F5F2EB] text-[#5A606A]"
-            }`}
+            className={approvedProof ? "px-3.5 py-2" : "px-3.5 py-2 text-[#5A606A]"}
           >
             <FileOutput className="h-3.5 w-3.5" />
             {busy
@@ -121,15 +120,16 @@ export function AdminJobCard({
               : productionFiles.length > 0
                 ? "Regenerate Print Files"
                 : "Generate Print Files"}
-          </button>
+          </Button>
 
-          <button
-            type="button"
+          <Button
+            variant="outline"
+            size="sm"
             onClick={onToggleExpand}
-            className="rounded-lg border border-[#DFDAD0] px-3 py-2 text-xs font-semibold hover:border-[#121417]"
+            className="py-2"
           >
             {isExpanded ? "Hide Details" : "Inspect"}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -141,15 +141,16 @@ export function AdminJobCard({
                 Proof v{latestProof?.version ?? 1} Artwork
               </span>
               {latestProof && (
-                <button
-                  type="button"
+                <Button
+                  variant="outline"
+                  size="xs"
                   disabled={busy}
                   onClick={() => onPublishRevision(job)}
-                  className="inline-flex items-center gap-1 rounded border border-[#121417] bg-white px-2.5 py-1 text-[11px] font-semibold hover:bg-[#121417] hover:text-white"
+                  className="border-[#121417] text-[11px] hover:bg-[#121417] hover:text-white"
                 >
                   <Sparkles className="h-3 w-3" />
                   Publish v{latestProof.version + 1} Revision
-                </button>
+                </Button>
               )}
             </div>
             {product && latestProof && (
@@ -196,7 +197,7 @@ export function AdminJobCard({
                       </div>
                       <a
                         href={`/api/admin/orders/${order.id}/production-files?fileId=${file.id}`}
-                        className="inline-flex items-center gap-1 rounded-md bg-[#176B4E] px-3 py-1.5 font-semibold text-white hover:bg-[#12563E]"
+                        className={buttonClassName({ variant: "secondary", size: "xs", className: "px-3 py-1.5" })}
                       >
                         <Download className="h-3.5 w-3.5" />
                         Download
@@ -227,6 +228,6 @@ export function AdminJobCard({
           </div>
         </div>
       )}
-    </div>
+    </Card>
   );
 }
